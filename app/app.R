@@ -432,6 +432,7 @@ ui <- page_navbar(
   ),
 
   dz_ui(),
+  mlm_ui(),
 
   # ---- Readings ------------------------------------------------------------
   nav_panel(L("Readings", "文献"), value = "read",
@@ -1000,6 +1001,7 @@ server <- function(input, output, session) {
 
   mds_server(input, output, session, tt, lg)
   cos_server(input, output, session, tt, lg)
+  mlm_server(input, output, session, tt, lg)
   dialect_server(input, output, session, tt, lg)
   dz_server(input, output, session, tt, lg)
 

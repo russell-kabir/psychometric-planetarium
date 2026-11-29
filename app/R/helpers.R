@@ -69,7 +69,8 @@ home_cards <- function() {
     c("t8", "08", "Seaworthy?", "耐航性チェック", "Tick the threats to validity and see the holes in the hull.", "妥当性への脅威にチェックを入れ、船体の穴を見る。"),
     c("t9", "09", "Validation", "妥当化", "Build a validity argument from Boateng's nine steps.", "Boateng の 9 ステップから妥当性の論証を組み立てる。"),
     c("t10", "10", "Psycholinguistics", "心理言語学", "Book chapters as constructs; a critical-period surface.", "教科書の各章を構成概念として読む。臨界期の曲面。"),
-    c("t11", "11", "Desiderata", "査読チェック", "Reviewer's checklists, cross-references, and a write-up builder.", "査読者のチェックリスト、相互参照、執筆ビルダー。"))
+    c("t11", "11", "Desiderata", "査読チェック", "Reviewer's checklists, cross-references, and a write-up builder.", "査読者のチェックリスト、相互参照、執筆ビルダー。"),
+    c("t12", "12", "Multilevel", "多層モデル", "Pooling, shrinkage, ICC, centering, a 3D cross-level view and the Meteyard & Davies checklist.", "プーリング、縮小、ICC、中心化、3D クロスレベル図と Meteyard & Davies のチェックリスト。"))
   lapply(cards, function(x) div(class = "home-card", onclick = sprintf("PP.go('%s')", x[1]),
     span(class = "card-num", x[2]), h4(L(x[3], x[4])), P(x[5], x[6])))
 }

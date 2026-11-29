@@ -22,6 +22,7 @@ The app runs entirely in your browser, so there is nothing to install and no dat
 | 9 | Validation 妥当化 | Validity-argument builder from Boateng et al.'s 9 steps and Isaacs's validity types, the makeup-assignment questions, and a 10-item "which validity is it?" quiz |
 | 10 | Psycholinguistics 心理言語学 | Steinberg & Sciarini chapters mapped to constructs and threats; a critical-period surface in the style of Hartshorne et al. (2018) |
 | 11 | Desiderata 査読チェック | Reviewer's checklists for 11 methods (IRT, MDS, EFA, CFA, MTMM, reliability/validity, interrater, G-theory, effect sizes, correlation, power, invariance), paraphrased from Hancock & Mueller (2010), with Larson-Hall (2010) and Plonsky (2015) cross-references, follow-up questions, R code, and a write-up builder (author draft or reviewer memo, downloadable). "Reviewer's lens" boxes also appear in the Factor space, IRT, MTMM, MDS and Dialect tabs |
+| 12 | Multilevel 多層モデル | MLM/HLM for clustered educational and (applied) linguistics data. Three simulated scenarios: Japanese EFL speaking scores (FLCA within intact classes, teacher English use at level 2); Hox-style popularity data; weekly SEIC across an 8-week course. Or upload your own long-format CSV. Sub-tabs: a pooling stepper after Freeman's visual introduction (complete, none, random intercepts, random slopes, both, then a shrinkage plot); ICC and design effect, with the actual Type I error of ignoring clustering; centering (within, between and contextual effects); a 3D cross-level surface; a model ladder M0–M5 (ML/REML, LRT with boundary correction, AIC/BIC, Nakagawa R², equations, lme4 and nlme code, residual checks); and the Meteyard & Davies (2020) Table 7 reporting checklist plus McCoach's desiderata, with an auto-drafted write-up and R script, report and data downloads. Fitted with `nlme` so it runs in the browser |
 | – | Readings 文献 | Both 2026 syllabi plus core measurement texts, each with Scholar, DOI and open links |
 
 ## Run it in R instead
@@ -38,6 +39,7 @@ shiny::runGitHub("psychometric-planetarium", "russell-kabir", subdir = "app")
 | `app/R/mds.R` | MDS map: MTMM-implied matrix, simulated vowel dissimilarities, paste parser, metric/nonmetric MDS with stress |
 | `app/R/desiderata.R`, `app/R/desid_tab.R` | Paraphrased reviewer desiderata (with chapter, item and page numbers), cross-references, write-up builder |
 | `app/R/dialect.R` | Dialect space: simulated dialect vowels, file loader, normalization, dialect MDS |
+| `app/R/mlm.R` | Multilevel tab: simulator, pooling stepper, ICC/design effect, centering, 3D, model ladder, Meteyard & Davies checklist |
 | `app/R/cos.R` | MEXT Course of Study timeline: 13 stops with sources, provisional alignment ratings, UI and server |
 | `app/R/seaworthy.R` | Seaworthy? checklist: threat items (EN/JA), hull drawing, report builder |
 | `app/R/data_japan.R` | Indicator values from the Week 2 slides and their bilingual measurement lenses |

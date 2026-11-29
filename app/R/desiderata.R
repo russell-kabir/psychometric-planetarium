@@ -404,6 +404,49 @@ desid <- list(
       M = c("We tested configural, metric and scalar invariance in [software] ([estimator]), judging changes with Δχ² and ΔCFI ≤ .01.", "[ソフトウェア]（[推定法]）で配置・計量・スカラー不変性を検定し、変化は Δχ² と ΔCFI ≤ .01 で判断した。"),
       R = c("Metric invariance held (ΔCFI = [..]); scalar invariance required freeing [item], after which the latent mean difference was d = [value].", "計量不変性は成り立った（ΔCFI = [..]）。スカラー不変性には [項目] を自由にする必要があり、その後の潜在平均差は d = [値] であった。"),
       D = c("The non-invariant item [item] may reflect [cultural/linguistic reason].", "非不変の項目 [項目] は [文化的・言語的理由] を反映している可能性がある。"))
+  ),
+
+  mlm = list(
+    en = "Multilevel / hierarchical linear models", ja = "多層モデル（階層線形モデル）", tab = "t12",
+    rg = "Ch. 10, McCoach, pp. 123–140 (table p. 124)",
+    items = rbind(
+      dz(1, "I", "The model and its variables follow from the theory and the research questions.", "モデルと変数が理論と研究課題から導かれている。"),
+      dz(2, "M/R", "Justify including or excluding each random effect, theoretically and empirically; keep the structure realistic yet parsimonious.", "各ランダム効果を含める・除く理由を理論的にも実証的にも示す。構造は現実的かつ簡潔に保つ。"),
+      dz(3, "M", "Present the model, ideally as equations, so readers can see the fixed and random effects at each level.", "各レベルの固定効果とランダム効果がわかるよう、できれば式でモデルを示す。"),
+      dz(4, "M", "Give the sample size at each level and show it suffices; describe sampling and any weighting.", "各レベルの標本サイズを示し、十分であることを示す。抽出法と重みづけを記述する。"),
+      dz(5, "M", "Describe and justify the measurement of the outcome and all predictors, with reliability and validity evidence.", "結果変数とすべての予測変数の測定を、信頼性と妥当性の証拠とともに記述し正当化する。"),
+      dz(6, "M", "Describe and justify the scaling and centering of predictors and the coding of categorical variables, and what centering implies for interpretation.", "予測変数の尺度化と中心化、カテゴリ変数のコーディングを記述・正当化し、中心化が解釈に与える意味を述べる。"),
+      dz(7, "M/R", "Report missing data at every level and how it was handled; higher-level units with missing data drop out by default.", "各レベルの欠測とその扱いを報告する。上位レベルの単位は欠測があると既定で分析から外れる。"),
+      dz(9, "M/R", "Name the software and the estimation method (REML or ML), and justify the choice.", "ソフトウェアと推定法（REML か ML）を明記し、その選択を正当化する。"),
+      dz(10, "M/R", "Describe and check assumptions: normality, outliers, multicollinearity, variance homogeneity, residual diagnostics.", "仮定を記述し確認する：正規性、外れ値、多重共線性、分散の等質性、残差の診断。"),
+      dz(13, "R", "Report and interpret the ICC from the unconditional model.", "無条件モデルの ICC を報告し解釈する。"),
+      dz(14, "M/R", "Describe the sequence of models: unconditional, random coefficients (lower-level predictors), and full model.", "モデルの系列を記述する：無条件モデル、ランダム係数モデル（下位レベルの予測変数）、完全モデル。"),
+      dz(15, "R", "Tabulate both fixed-effect estimates and variance components.", "固定効果の推定値と分散成分の両方を表にする。"),
+      dz(16, "R", "Report deviance, AIC and BIC for every model; compare nested models with the likelihood-ratio (χ² difference) test.", "すべてのモデルの逸脱度、AIC、BIC を報告し、入れ子のモデルは尤度比（χ² 差）検定で比較する。"),
+      dz(19, "D", "Match causal claims to the strength of the design, not the sophistication of the model.", "因果的な主張は、モデルの高度さではなくデザインの強さに合わせる。")),
+    xref = list(
+      c("Meteyard & Davies (2020), Table 7", "The 16-item reporting checklist built into tab 12; its items 6, 9–14 overlap McCoach #2, #3, #14–16.",
+        "タブ 12 に組み込んだ 16 項目の報告チェックリスト。項目 6、9〜14 は McCoach の #2、#3、#14〜16 と重なる。"),
+      c("Larson-Hall §12.5, pp. 253–271", "Mixed-effects models in R with nlme: fixed vs. random effects (Table 12.1, p. 256), ML vs. REML for model comparison (p. 263), checking assumptions (§12.5.6) and reporting (§12.5.7).",
+        "nlme による R での混合効果モデル：固定効果と変量効果（表 12.1、p. 256）、モデル比較のための ML と REML（p. 263）、仮定の確認（§12.5.6）と報告（§12.5.7）。"),
+      c("Plonsky (2015), Ch. 8, Cunnings & Finlayson, p. 159", "Mixed-effects modeling in second language research: crossed participants and items, and the random-effects structure debate.",
+        "第二言語研究における混合効果モデル：参加者と項目の交差、ランダム効果の構造をめぐる議論。")),
+    follow = list(
+      c("What is your effective N once the ICC and cluster size are taken into account? Would your study still be powered?", "ICC とクラスターサイズを考慮すると実効的な N はいくつか。それでも十分な検定力があるか。"),
+      c("Is your key predictor a level-1 or a level-2 variable? If it is assigned to whole classes, how many classes, not students, do you have?", "主要な予測変数はレベル 1 か、レベル 2 か。クラス全体に割り当てたものなら、生徒ではなくクラスはいくつあるか。"),
+      c("Did you separate within- from between-group effects? Which one answers your research question?", "集団内と集団間の効果を分けたか。研究課題に答えるのはどちらか。"),
+      c("Which random slopes does the design justify, and what did you do when the maximal model failed to converge?", "デザインが正当化するランダム傾きはどれか。最大モデルが収束しなかったとき、どうしたか。"),
+      c("Are learners and items crossed? If so, did you include random effects for items?", "学習者と項目は交差しているか。そうなら、項目のランダム効果を入れたか。")),
+    code = c("m0 <- lmer(y ~ 1 + (1 | class), d, REML = FALSE); performance::icc(m0)   # #13",
+             "d$x_cwc <- d$x - ave(d$x, d$class)                                       # #6 centering",
+             "m3 <- lmer(y ~ x_cwc + x_mean + w + (1 + x_cwc | class), d, REML = FALSE)",
+             "anova(m0, m3)                                                             # #16 LRT",
+             "performance::r2_nakagawa(m3); performance::check_model(m3)               # #10"),
+    starters = list(
+      I = c("Because [learners] are nested in [classes], we expect [outcome] to vary between [classes] as well as within them.", "[学習者] は [クラス] に入れ子になっているため、[結果変数] は [クラス] 内だけでなく [クラス] 間でも変動すると予想される。"),
+      M = c("We fitted linear mixed-effects models in [software] with [N] observations in [J] [classes], building from an unconditional model to [full model], compared by LRT under ML.", "[ソフトウェア] で線形混合効果モデルを当てはめた。[J] の [クラス] における [N] 観測について、無条件モデルから [完全モデル] まで構築し、ML の下で LRT により比較した。"),
+      R = c("The ICC was [value]; [predictor] predicted [outcome] within [classes] (γ = [..]), and the slope varied across [classes] (τ11 = [..]).", "ICC は [値] であった。[予測変数] は [クラス] 内で [結果変数] を予測し（γ = [..]）、その傾きは [クラス] 間で変動した（τ11 = [..]）。"),
+      D = c("Because [W] was not randomly assigned to [classes], the cross-level interaction is associational.", "[W] は [クラス] に無作為に割り当てられたわけではないので、クロスレベル交互作用は関連を示すにすぎない。"))
   )
 )
 
