@@ -17,10 +17,11 @@ The app runs entirely in your browser, so there is nothing to install and no dat
 | 4 | Factor space 因子空間 | Items as vectors on the unit sphere, varimax/promax, scree vs. parallel analysis, α and ω, psych/lavaan code |
 | 5 | IRT 項目反応理論 | Compensatory and non-compensatory MIRT surfaces, item/test information, DIF between English and Japanese versions |
 | 6 | Construct span 構成概念の幅 | Exact bandwidth–fidelity surfaces: α vs. validity against broad and narrow criteria as span and depth change |
-| 7 | Nomological net 法則定立ネットワーク | 3D network (FLCA, GJT, AUT presets) with expected vs. observed r and confidence intervals; MTMM matrix with Campbell–Fiske checks; MDS map (metric/nonmetric, 2D/3D, stress, Shepard plot) of the MTMM matrix, a simulated L2 vowel-perception example, or a pasted matrix |
+| 7 | Nomological net 法則定立ネットワーク | 3D network (FLCA, GJT, AUT presets) with expected vs. observed r and confidence intervals; MTMM matrix with Campbell–Fiske checks; MDS map (metric/nonmetric, 2D/3D, stress, Shepard plot) of the MTMM matrix, a simulated L2 vowel-perception example, or a pasted matrix; **Dialect space**: vowel spaces and an MDS of dialects, with speaker normalization (simulated demo, or load your own SPADE vowel file) |
 | 8 | Seaworthy? 耐航性チェック | Tick threats to construct, statistical-conclusion, internal and external validity (Seaboat items), plus educational assessment-use threats. Rate each validity 1–7, see the hull, and download a report in EN, JA or both |
 | 9 | Validation 妥当化 | Validity-argument builder from Boateng et al.'s 9 steps and Isaacs's validity types, the makeup-assignment questions, and a 10-item "which validity is it?" quiz |
 | 10 | Psycholinguistics 心理言語学 | Steinberg & Sciarini chapters mapped to constructs and threats; a critical-period surface in the style of Hartshorne et al. (2018) |
+| 11 | Desiderata 査読チェック | Reviewer's checklists for 11 methods (IRT, MDS, EFA, CFA, MTMM, reliability/validity, interrater, G-theory, effect sizes, correlation, power, invariance), paraphrased from Hancock & Mueller (2010), with Larson-Hall (2010) and Plonsky (2015) cross-references, follow-up questions, R code, and a write-up builder (author draft or reviewer memo, downloadable). "Reviewer's lens" boxes also appear in the Factor space, IRT, MTMM, MDS and Dialect tabs |
 | – | Readings 文献 | Both 2026 syllabi plus core measurement texts, each with Scholar, DOI and open links |
 
 ## Run it in R instead
@@ -35,6 +36,8 @@ shiny::runGitHub("psychometric-planetarium", "russell-kabir", subdir = "app")
 | `app/app.R` | UI and server for all tabs |
 | `app/R/i18n.R` | Bilingual helpers: `L()`, `P()`, `LI()`, `Lc()` (same pattern as Seeing Research Design), radio/checkbox wrappers, and `make_tt()` for plot labels |
 | `app/R/mds.R` | MDS map: MTMM-implied matrix, simulated vowel dissimilarities, paste parser, metric/nonmetric MDS with stress |
+| `app/R/desiderata.R`, `app/R/desid_tab.R` | Paraphrased reviewer desiderata (with chapter, item and page numbers), cross-references, write-up builder |
+| `app/R/dialect.R` | Dialect space: simulated dialect vowels, file loader, normalization, dialect MDS |
 | `app/R/seaworthy.R` | Seaworthy? checklist: threat items (EN/JA), hull drawing, report builder |
 | `app/R/data_japan.R` | Indicator values from the Week 2 slides and their bilingual measurement lenses |
 | `app/R/readings.R` | Reading lists with links |
@@ -45,7 +48,8 @@ shiny::runGitHub("psychometric-planetarium", "russell-kabir", subdir = "app")
 ## Notes on data and sources
 * Indicator values come from the charts in the Week 2 lecture (Our World in Data; MEXT via nippon.com; NWEC *Gender Statistics of Japan at a Glance 2024*; Edogawa City). Printed values are used where a chart shows them; values read off line charts are approximate and marked in `data_japan.R`.
 * The indicator-quality ratings are provisional starting points for class discussion.
-* All other data are simulated in the browser.
+* All other data are simulated in the browser. SPADE measures are **not** redistributed here: the UK Data Service lists the collection as open access but names no licence, so students download the vowel measures from the SPADE OSF repository themselves and load them into the Dialect space tab (cite Stuart-Smith, Sonderegger & Mielke, 2024, doi:10.5255/UKDA-SN-854959).
+* The desiderata checklists paraphrase, rather than reproduce, the tables in Hancock & Mueller (2010); item numbers and page references point students to the book.
 
 ## Credits
 * Seaworthy? threat items C1–E6 are from **Seaboat** by Sarah R. Schiavone, Simine Vazire and Kimberly Quinn ([seaboat.io](https://www.seaboat.io/), [source](https://github.com/schiavone1/seaboat)), MIT License; see `NOTICE.md`. Japanese translations and items A1–A8 are Kabir Lab additions.

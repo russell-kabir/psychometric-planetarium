@@ -53,7 +53,8 @@ ui <- page_navbar(
             tags$tr(tags$td(L("6 Construct span", "6 構成概念の幅")), tags$td(L("L11–12 intercultural competence, SEL", "第11〜12回 異文化間能力、SEL")), tags$td(L("L7–10 self-views; Bloom", "第7〜10回 自己観、ブルーム"))),
             tags$tr(tags$td(L("7 Nomological net · MTMM · MDS", "7 法則定立ネットワーク・MTMM・MDS")), tags$td(L("L11–12 Guo et al. multi-informant", "第11〜12回 Guo らの多評定者")), tags$td(L("L7–8 creativity; L13–14 innovation", "第7〜8回 創造性、第13〜14回 イノベーション"))),
             tags$tr(tags$td(L("8 Seaworthy? · 9 Validation", "8 耐航性チェック・9 妥当化")), tags$td(L("L15 presentations", "第15回 発表")), tags$td(L("L15 presentations; makeup questions", "第15回 発表、補講課題"))),
-            tags$tr(tags$td(L("10 Psycholinguistics lab", "10 心理言語学ラボ")), tags$td(L("L3–4 reading wars", "第3〜4回 リーディング論争")), tags$td(L("L5–6 Hartshorne et al. (2018) GJT data", "第5〜6回 Hartshorne ら（2018）の文法性判断データ")))
+            tags$tr(tags$td(L("10 Psycholinguistics lab", "10 心理言語学ラボ")), tags$td(L("L3–4 reading wars", "第3〜4回 リーディング論争")), tags$td(L("L5–6 Hartshorne et al. (2018) GJT data", "第5〜6回 Hartshorne ら（2018）の文法性判断データ"))),
+            tags$tr(tags$td(L("11 Reviewer's desiderata", "11 査読チェック")), tags$td(L("L15 presentations: write-up", "第15回 発表：執筆")), tags$td(L("Final report (40%): methods & results write-up", "最終レポート（40%）：方法と結果の執筆")))
           ))),
       card(card_header(L("Three driving questions", "三つの問い")),
         PB("1. How are 'academic ability' and 'assessment' defined in your context? (Week 2 slides)", "1. あなたの文脈では「学力」と「評価」はどのように定義されていますか？（第2週スライド）"),
@@ -233,7 +234,8 @@ ui <- page_navbar(
                    "fit <- cfa(m, data = mydata, std.lv = TRUE)",
                    "fitMeasures(fit, c('cfi','tli','rmsea','srmr'))"),
           P("Boateng et al. (2018), Step 6: keep loadings ≥ .40, treat < .30 as inadequate, and delete cross-loading items.",
-            "Boateng ら（2018）ステップ 6：負荷量 .40 以上の項目を残し、.30 未満は不十分とみなし、交差負荷のある項目は削除する。", cls = "small-note")))
+            "Boateng ら（2018）ステップ 6：負荷量 .40 以上の項目を残し、.30 未満は不十分とみなし、交差負荷のある項目は削除する。", cls = "small-note"))),
+      card(review_box("efa"))
     )
   ),
 
@@ -254,7 +256,7 @@ ui <- page_navbar(
             sliderInput("irt_p2", L("Learner θ2", "学習者の θ2"), -3, 3, -1, step = .1)),
           layout_columns(col_widths = c(8, 4),
             card(plotlyOutput("irt3d", height = "500px")),
-            card(uiOutput("irt_text"))))),
+            card(uiOutput("irt_text"))), card(review_box("irt")))),
       nav_panel(L("Item & test information", "項目情報量とテスト情報量"),
         layout_sidebar(
           sidebar = sidebar(width = 310,
@@ -328,8 +330,9 @@ ui <- page_navbar(
               "特性：スピーキング不安、自己効力感、コミュニケーションへの積極性。方法：自己報告、教員評定、行動観察（Guo ら, 2022 の多評定者を参照）。", cls = "small-note")),
           layout_columns(col_widths = c(7, 5),
             card(plotlyOutput("mt_heat", height = "500px")),
-            card(uiOutput("mt_text"))))),
-      mds_ui()
+            card(uiOutput("mt_text"))), card(review_box("mtmm")))),
+      mds_ui(),
+      dialect_ui()
     )
   ),
 
@@ -426,6 +429,8 @@ ui <- page_navbar(
             card(plotlyOutput("cp3d", height = "520px")),
             card(uiOutput("cp_text"))))))
   ),
+
+  dz_ui(),
 
   # ---- Readings ------------------------------------------------------------
   nav_panel(L("Readings", "文献"), value = "read",
@@ -993,6 +998,8 @@ server <- function(input, output, session) {
   })
 
   mds_server(input, output, session, tt, lg)
+  dialect_server(input, output, session, tt, lg)
+  dz_server(input, output, session, tt, lg)
 
   # =================== 8 Seaworthy ===================
   sw_server(input, output, session)

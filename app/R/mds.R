@@ -129,7 +129,8 @@ mds_ui <- function() {
                    "nm <- MASS::isoMDS(D, k = 2)        # nonmetric; nm$stress is in %",
                    "smacof::mds(D, ndim = 2, type = 'ordinal')  # modern alternative"),
           P("Further reading: Borg & Groenen (2005) Modern multidimensional scaling; Kruskal (1964) Psychometrika 29, 1–27; Davison (1983) Multidimensional scaling.",
-            "参考文献：Borg & Groenen (2005)、Kruskal (1964) Psychometrika 29, 1–27、Davison (1983)。", cls = "small-note"))))
+            "参考文献：Borg & Groenen (2005)、Kruskal (1964) Psychometrika 29, 1–27、Davison (1983)。", cls = "small-note"))),
+      card(review_box("mds")))
   )
 }
 
