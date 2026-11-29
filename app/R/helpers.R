@@ -59,7 +59,7 @@ pl_clean <- function(p) {
 # Start-page cards (Seeing Research Design style); clicking one opens its tab
 home_cards <- function() {
   cards <- list(
-    c("t1", "01", "Japan indicators", "日本の指標", "Nine national indices, each read through a measurement lens.", "九つの全国的な指標を、測定のレンズで読む。"),
+    c("t1", "01", "Japan indicators", "日本の指標", "Nine national indices through a measurement lens, plus a click-through Course of Study timeline.", "九つの全国的な指標を測定のレンズで読む。学習指導要領のクリック式年表も。"),
     c("t2", "02", "Edu vs Psych", "教育測定と心理測定", "Keep items for ranking or for learning, and watch α and d trade off.", "順位づけ用か学習検出用か。α と d のトレードオフを見る。"),
     c("t3", "03", "Data Box", "データボックス", "Cattell's persons × variables × occasions cube and its six techniques.", "人 × 変数 × 機会のキューブと六つの技法。"),
     c("t4", "04", "Factor space", "因子空間", "Items as vectors on a sphere; rotation, parallel analysis, α and ω.", "球面上のベクトルとしての項目。回転、平行分析、α と ω。"),

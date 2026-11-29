@@ -79,6 +79,15 @@ readings <- rbind(
   rd("Advanced (WNB24054)", "Camacho, M. (2016). David Kelley: From design to design thinking at Stanford and IDEO. She Ji, 2(1), 88–101.",
      "David Kelley: From design to design thinking at Stanford and IDEO",
      doi = "10.1016/j.sheji.2016.01.009", oa = TRUE),
+  # ---- Course of Study timeline (tab 1) ---------------------------------------
+  rd("Measurement core", "MEXT (2017/2018). Course of Study for Foreign Languages: Elementary, Lower and Upper Secondary (official English translations).",
+     "MEXT Course of Study: Foreign Languages (English translations)", url = "https://www.mext.go.jp/a_menu/shotou/new-cs/1417513_00009.htm", oa = TRUE, tabs = "Indicators · CoS timeline"),
+  rd("Measurement core", "OECD (2018). Preparing our youth for an inclusive and sustainable world: The OECD PISA global competence framework. OECD.",
+     "The OECD PISA global competence framework", url = "https://www.oecd.org/en/topics/sub-issues/global-competence/pisa-2018-global-competence.html", oa = TRUE, tabs = "Indicators · CoS timeline"),
+  rd("Measurement core", "Council of Europe (2020). Common European Framework of Reference for Languages: Learning, teaching, assessment – Companion volume. Council of Europe.",
+     "CEFR Companion Volume", url = "https://www.coe.int/en/web/common-european-framework-reference-languages", oa = TRUE, tabs = "Indicators · CoS timeline"),
+  rd("Measurement core", "Butler, Y. G., & Iino, M. (2005). Current Japanese reforms in English language education: The 2003 \"Action Plan\". Language Policy, 4(1), 25–45.",
+     "Current Japanese reforms in English language education: The 2003 Action Plan", doi = "10.1007/s10993-004-6563-5", tabs = "Indicators · CoS timeline"),
   # ---- Measurement core for this app ----------------------------------------
   rd("Measurement core", "Isaacs, T. (2025). The ABCs of psychometric validity: A practical guide for English language teachers. University of Sydney Journal of TESOL, 137–162.",
      "The ABCs of psychometric validity: A practical guide for English language teachers",

@@ -110,6 +110,7 @@ ui <- page_navbar(
             P("Starting values are the instructor's provisional ratings, meant to be argued with. Re-rate and discuss: which corner of the cube should a national index sit in?",
               "初期値は教員による暫定的な評定で、議論のたたき台です。評定し直して話し合いましょう：全国的な指標はキューブのどの角にあるべきでしょうか？", cls = "small-note")),
           plotlyOutput("qcube", height = "560px"))),
+      cos_ui(),
       nav_panel(L("Reform timeline", "改革の年表"),
         layout_columns(col_widths = c(7, 5),
           card(card_header(L("Reforms and measurement events (Yamanaka & Suzuki, 2020; Sugimoto)", "改革と測定に関わる出来事（山中・鈴木 2020、杉本）")), plotlyOutput("timeline", height = "420px")),
@@ -998,6 +999,7 @@ server <- function(input, output, session) {
   })
 
   mds_server(input, output, session, tt, lg)
+  cos_server(input, output, session, tt, lg)
   dialect_server(input, output, session, tt, lg)
   dz_server(input, output, session, tt, lg)
 

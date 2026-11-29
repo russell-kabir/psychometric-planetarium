@@ -11,7 +11,7 @@ The app runs entirely in your browser, so there is nothing to install and no dat
 ## Tabs
 | # | Tab | What students do |
 |---|-----|------------------|
-| 1 | Japan indicators 日本の指標 | Explore nine indices from the Week 2 lecture (access, equality, progress, wellbeing). Each has a "measurement lens": the construct it is read as, its denominator, its validity threats, and how it could be measured better. Also a 3D pathway ribbon (gender × pathway × year), a 3D indicator-quality cube to re-rate, and a reform timeline |
+| 1 | Japan indicators 日本の指標 | Explore nine indices from the Week 2 lecture (access, equality, progress, wellbeing). Each has a "measurement lens": the construct it is read as, its denominator, its validity threats, and how it could be measured better. Also a 3D pathway ribbon (gender × pathway × year), a 3D indicator-quality cube to re-rate, a reform timeline, and a **click-through MEXT Course of Study (Foreign Languages) timeline**, 1947 to the current revision deliberations. Each of 13 stops gives the key changes, what they mean for measurement, a discussion question, sources, and a provisional 0–3 alignment profile against the CEFR / CEFR Companion Volume, the four OECD PISA 2018 Global Competence dimensions, the OECD Learning Compass 2030 and UNESCO GCED (the ratings are discussion starters, meant to be challenged) |
 | 2 | Edu vs Psych 教育測定と心理測定 | Carver's two dimensions of tests: keep items for ranking vs. for detecting learning, then compare α and pre–post d. A hensachi calculator contrasts norm- and criterion-referenced scores |
 | 3 | Data Box データボックス | Cattell's persons × variables × occasions cube; pick R/Q/P/O/S/T and the slice lights up with its correlation matrix |
 | 4 | Factor space 因子空間 | Items as vectors on the unit sphere, varimax/promax, scree vs. parallel analysis, α and ω, psych/lavaan code |
@@ -38,6 +38,7 @@ shiny::runGitHub("psychometric-planetarium", "russell-kabir", subdir = "app")
 | `app/R/mds.R` | MDS map: MTMM-implied matrix, simulated vowel dissimilarities, paste parser, metric/nonmetric MDS with stress |
 | `app/R/desiderata.R`, `app/R/desid_tab.R` | Paraphrased reviewer desiderata (with chapter, item and page numbers), cross-references, write-up builder |
 | `app/R/dialect.R` | Dialect space: simulated dialect vowels, file loader, normalization, dialect MDS |
+| `app/R/cos.R` | MEXT Course of Study timeline: 13 stops with sources, provisional alignment ratings, UI and server |
 | `app/R/seaworthy.R` | Seaworthy? checklist: threat items (EN/JA), hull drawing, report builder |
 | `app/R/data_japan.R` | Indicator values from the Week 2 slides and their bilingual measurement lenses |
 | `app/R/readings.R` | Reading lists with links |
