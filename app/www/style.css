@@ -1,0 +1,44 @@
+/* Psychometric Planetarium */
+:root { --muted: #6c7a89; --rule: #d5dde5; --accent: #2E5E8C; --ink: #22313F; }
+.code-box { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 10px; font-size: 12px; white-space: pre-wrap; }
+.reading-list li { margin-bottom: .45rem; }
+.prompt { border-left: 4px solid var(--accent); padding: .45rem .8rem; background: #f4f8fb; margin: .5rem 0; }
+.prompt p { margin-bottom: .2rem; }
+.verdict-ok { color: #2E8B57; font-weight: 600; } .verdict-bad { color: #C0392B; font-weight: 600; }
+.card-body dl dt { margin-top: .45rem; }
+.brand-jp { color: #C9D6E3; font-size: .8em; font-weight: normal; }
+.navbar .nav-link { padding-left: .5rem !important; padding-right: .5rem !important; font-size: .93rem; }
+.small-note { font-size: .85rem; color: var(--muted); }
+
+/* ---------- bilingual display ---------- */
+.ja, [lang="ja"] { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; }
+html.lang-en .ja, html.lang-ja .en { display: none !important; }
+html.lang-both span.ja::before { content: " · "; color: var(--muted); }
+html.lang-both p.ja, html.lang-both li.ja, html.lang-both div.ja { color: var(--muted); font-size: .93em; margin-top: -.45em; }
+html.lang-both li.ja { list-style: none; margin-top: -2px; }
+html.lang-both h1 span.ja, html.lang-both h2 span.ja, html.lang-both h3 span.ja, html.lang-both h4 span.ja,
+html.lang-both h5 span.ja, html.lang-both .card-header span.ja { display: block; font-size: .78em; color: var(--muted); margin-top: .1em; }
+html.lang-both h1 span.ja::before, html.lang-both h2 span.ja::before, html.lang-both h3 span.ja::before, html.lang-both h4 span.ja::before,
+html.lang-both h5 span.ja::before, html.lang-both .card-header span.ja::before, html.lang-both dt span.ja::before,
+html.lang-both .control-label span.ja::before, html.lang-both .form-check-label span.ja::before,
+html.lang-both .radio span.ja::before, html.lang-both .checkbox span.ja::before, html.lang-both th span.ja::before { content: none; }
+html.lang-both dt span.ja, html.lang-both th span.ja { display: block; font-weight: normal; color: var(--muted); font-size: .88em; }
+html.lang-both .control-label span.ja { display: block; color: var(--muted); font-weight: normal; font-size: .9em; }
+html.lang-both .radio span.ja, html.lang-both .checkbox span.ja, html.lang-both .form-check-label span.ja { display: block; color: var(--muted); font-size: .88em; }
+html.lang-both .nav-link span.ja::before, html.lang-both .btn span.ja::before { content: " · "; }
+.navbar .nav-link span.ja::before { content: none !important; }
+html.lang-both .navbar .nav-link span.ja { display: block; font-size: .68rem; line-height: 1.1; color: #C9D6E3; }
+html.lang-both .navbar .nav-link { line-height: 1.15; text-align: center; }
+html.lang-both .nav-tabs .nav-link span.ja { font-size: .85em; color: var(--muted); }
+.lang-switch { display: inline-flex; border: 1px solid #5d7389; border-radius: 999px; overflow: hidden; margin: 6px 0 6px 8px; }
+.lang-btn { border: 0; background: transparent; color: #dfe7ef; font-size: .78rem; padding: 5px 11px; cursor: pointer; }
+.lang-btn + .lang-btn { border-left: 1px solid #5d7389; }
+.lang-btn.active { background: #C9A227; color: #22313F; font-weight: 600; }
+
+/* ---------- Seaworthy ---------- */
+.threat-list .checkbox, .threat-list .form-check { margin-bottom: .55rem; }
+.threat-code { font-weight: 700; color: var(--accent); margin-right: .25rem; }
+.hull-wrap svg { width: 100%; height: auto; }
+.rating-row .shiny-input-container { margin-bottom: .3rem; }
+.sw-summary h6 { margin-top: .7rem; margin-bottom: .2rem; }
+.credit { font-size: .82rem; color: var(--muted); }

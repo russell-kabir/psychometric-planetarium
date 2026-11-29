@@ -1,0 +1,54 @@
+# Psychometric Planetarium 心理測定プラネタリウム
+
+A companion for the graduate seminars **Basic / Advanced Study in Academic Ability and Competency Design** (学力・コンピテンシーデザイン基礎研究・発展研究, WNB23504 / WNB24054) at Hiroshima University. It connects three things: the indices used to describe Japanese education, the difference between educational (edumetric) and psychometric measurement, and the 3D models psychometricians use to think about constructs, items, persons and occasions. It also includes **Seaworthy? (耐航性チェック)**, a checklist of threats to validity.
+
+Everything is bilingual in plain English and Japanese. The **EN / EN+日 / 日本語** switch at the top right shows English, both, or Japanese; each browser remembers the choice.
+
+**▶ Open the app:** https://russell-kabir.github.io/psychometric-planetarium/
+
+The app runs entirely in your browser, so there is nothing to install and no data leave the page. The first visit takes 10–30 seconds to load.
+
+## Tabs
+| # | Tab | What students do |
+|---|-----|------------------|
+| 1 | Japan indicators 日本の指標 | Explore nine indices from the Week 2 lecture (access, equality, progress, wellbeing). Each has a "measurement lens": the construct it is read as, its denominator, its validity threats, and how it could be measured better. Also a 3D pathway ribbon (gender × pathway × year), a 3D indicator-quality cube to re-rate, and a reform timeline |
+| 2 | Edu vs Psych 教育測定と心理測定 | Carver's two dimensions of tests: keep items for ranking vs. for detecting learning, then compare α and pre–post d. A hensachi calculator contrasts norm- and criterion-referenced scores |
+| 3 | Data Box データボックス | Cattell's persons × variables × occasions cube; pick R/Q/P/O/S/T and the slice lights up with its correlation matrix |
+| 4 | Factor space 因子空間 | Items as vectors on the unit sphere, varimax/promax, scree vs. parallel analysis, α and ω, psych/lavaan code |
+| 5 | IRT 項目反応理論 | Compensatory and non-compensatory MIRT surfaces, item/test information, DIF between English and Japanese versions |
+| 6 | Construct span 構成概念の幅 | Exact bandwidth–fidelity surfaces: α vs. validity against broad and narrow criteria as span and depth change |
+| 7 | Nomological net 法則定立ネットワーク | 3D network (FLCA, GJT, AUT presets) with expected vs. observed r and confidence intervals; MTMM matrix with Campbell–Fiske checks |
+| 8 | Seaworthy? 耐航性チェック | Tick threats to construct, statistical-conclusion, internal and external validity (Seaboat items), plus educational assessment-use threats. Rate each validity 1–7, see the hull, and download a report in EN, JA or both |
+| 9 | Validation 妥当化 | Validity-argument builder from Boateng et al.'s 9 steps and Isaacs's validity types, the makeup-assignment questions, and a 10-item "which validity is it?" quiz |
+| 10 | Psycholinguistics 心理言語学 | Steinberg & Sciarini chapters mapped to constructs and threats; a critical-period surface in the style of Hartshorne et al. (2018) |
+| – | Readings 文献 | Both 2026 syllabi plus core measurement texts, each with Scholar, DOI and open links |
+
+## Run it in R instead
+```r
+install.packages(c("shiny", "bslib", "plotly"))
+shiny::runGitHub("psychometric-planetarium", "russell-kabir", subdir = "app")
+```
+
+## Files
+| | |
+|---|---|
+| `app/app.R` | UI and server for all tabs |
+| `app/R/i18n.R` | Bilingual helpers: `L()`, `P()`, `LI()`, `Lc()` (same pattern as Seeing Research Design), radio/checkbox wrappers, and `make_tt()` for plot labels |
+| `app/R/seaworthy.R` | Seaworthy? checklist: threat items (EN/JA), hull drawing, report builder |
+| `app/R/data_japan.R` | Indicator values from the Week 2 slides and their bilingual measurement lenses |
+| `app/R/readings.R` | Reading lists with links |
+| `app/R/helpers.R` | Statistics and 3D helpers |
+| `app/www/lang.js`, `app/www/style.css` | Language switch and styling |
+| `.github/workflows/deploy.yml` | Rebuilds and republishes the website whenever `main` changes |
+
+## Notes on data and sources
+* Indicator values come from the charts in the Week 2 lecture (Our World in Data; MEXT via nippon.com; NWEC *Gender Statistics of Japan at a Glance 2024*; Edogawa City). Printed values are used where a chart shows them; values read off line charts are approximate and marked in `data_japan.R`.
+* The indicator-quality ratings are provisional starting points for class discussion.
+* All other data are simulated in the browser.
+
+## Credits
+* Seaworthy? threat items C1–E6 are from **Seaboat** by Sarah R. Schiavone, Simine Vazire and Kimberly Quinn ([seaboat.io](https://www.seaboat.io/), [source](https://github.com/schiavone1/seaboat)), MIT License; see `NOTICE.md`. Japanese translations and items A1–A8 are Kabir Lab additions.
+* Data box, factor-space and psych workflows follow William Revelle's [Personality Project](https://www.personality-project.org/) and *Psychology 405: Psychometric Theory*.
+* Validation steps follow Boateng et al. (2018), *Frontiers in Public Health, 6*, 149; validity types follow Isaacs (2025), *University of Sydney Journal of TESOL*.
+
+Kabir Lab · Hiroshima University
