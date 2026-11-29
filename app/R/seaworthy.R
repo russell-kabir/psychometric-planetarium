@@ -220,7 +220,7 @@ sw_server <- function(input, output, session) {
   output$sw_hull <- renderUI({
     s <- sw_sel(); r <- rat(); cm <- com()
     W <- 640; H <- 330; x0 <- 70; x1 <- 570; plankH <- 34; top <- 70
-    col_for <- function(v) if (is.na(v)) "#BFC9D2" else grDevices::rgb(grDevices::colorRamp(c("#C0392B", "#E6B33E", "#2E8B57"))((v - 1) / 6), maxColorValue = 255)
+    col_for <- function(v) if (is.na(v)) "#d9d3c7" else grDevices::rgb(grDevices::colorRamp(c("#c2412d", "#e3a127", "#1f8a52"))((v - 1) / 6), maxColorValue = 255)
     planks <- vapply(seq_len(nrow(sw_cats)), function(i) {
       k <- sw_cats$key[i]; y <- top + (i - 1) * plankH
       inset <- (i - 1) * 16                                   # hull narrows toward the keel
@@ -228,11 +228,11 @@ sw_server <- function(input, output, session) {
       set.seed(i * 31 + n)
       holes <- if (n > 0) paste(vapply(seq_len(n), function(h) {
         cx <- x0 + inset + 40 + (h - .5) * (x1 - x0 - 2 * inset - 80) / max(n, 1); cy <- y + plankH / 2 + stats::runif(1, -5, 5)
-        sprintf('<ellipse cx="%.0f" cy="%.0f" rx="7" ry="5" fill="#0b2239" stroke="#fff" stroke-width="1.2"/>', cx, cy)
+        sprintf('<ellipse cx="%.0f" cy="%.0f" rx="7" ry="5" fill="#1d2230" stroke="#fff" stroke-width="1.2"/>', cx, cy)
       }, ""), collapse = "") else ""
-      sprintf(paste0('<polygon points="%.0f,%.0f %.0f,%.0f %.0f,%.0f %.0f,%.0f" fill="%s" stroke="#22313F" stroke-width="1.5"/>%s',
-                     '<text x="%.0f" y="%.0f" font-size="12" fill="#22313F"><tspan class="en">%s</tspan><tspan class="ja" dx="4">%s</tspan></text>',
-                     '<text x="%.0f" y="%.0f" font-size="12" text-anchor="end" fill="#22313F">%s</text>'),
+      sprintf(paste0('<polygon points="%.0f,%.0f %.0f,%.0f %.0f,%.0f %.0f,%.0f" fill="%s" stroke="#1d2230" stroke-width="1.5"/>%s',
+                     '<text x="%.0f" y="%.0f" font-size="12" fill="#1d2230"><tspan class="en">%s</tspan><tspan class="ja" dx="4">%s</tspan></text>',
+                     '<text x="%.0f" y="%.0f" font-size="12" text-anchor="end" fill="#1d2230">%s</text>'),
               x0 + inset, y, x1 - inset, y, x1 - inset - 16, y + plankH, x0 + inset + 16, y + plankH, col_for(r[i]), holes,
               x0 + inset + 22, y + 21, htmltools::htmlEscape(sw_cats$short_en[i]), htmltools::htmlEscape(sw_cats$short_ja[i]),
               x1 - inset - 20, y + 21, if (is.na(r[i])) "–" else paste0(r[i], "/7"))
@@ -241,12 +241,12 @@ sw_server <- function(input, output, session) {
     wl <- top + 2.6 * plankH
     nthreats <- sum(lengths(s))
     svg <- paste0('<svg viewBox="0 0 ', W, ' ', H, '" xmlns="http://www.w3.org/2000/svg" role="img">',
-      '<line x1="320" y1="10" x2="320" y2="', top, '" stroke="#22313F" stroke-width="3"/>',
-      '<polygon points="322,14 322,62 400,62" fill="#f4f8fb" stroke="#22313F"/>',
+      '<line x1="320" y1="10" x2="320" y2="', top, '" stroke="#1d2230" stroke-width="3"/>',
+      '<polygon points="322,14 322,62 400,62" fill="#fbf8f3" stroke="#1d2230"/>',
       planks,
       '<path d="M0 ', wl, ' Q 40 ', wl - 8, ' 80 ', wl, ' T 160 ', wl, ' T 240 ', wl, ' T 320 ', wl, ' T 400 ', wl, ' T 480 ', wl, ' T 560 ', wl, ' T 640 ', wl,
-      ' V ', H, ' H 0 Z" fill="rgba(46,94,140,.28)"/>',
-      '<text x="20" y="', H - 12, '" font-size="12" fill="#22313F"><tspan class="en">', nthreats, ' threat(s) ticked · colour = your rating (red 1 → green 7)</tspan>',
+      ' V ', H, ' H 0 Z" fill="rgba(18,135,122,.16)"/>',
+      '<text x="20" y="', H - 12, '" font-size="12" fill="#1d2230"><tspan class="en">', nthreats, ' threat(s) ticked · colour = your rating (red 1 → green 7)</tspan>',
       '<tspan class="ja" dx="6">チェックした脅威 ', nthreats, ' 件・色 = 評定（赤 1 → 緑 7）</tspan></text></svg>')
     HTML(svg)
   })
@@ -296,7 +296,7 @@ sw_server <- function(input, output, session) {
     }, "")
     body <- gsub("((?:<li>.*?</li>\\s*)+)", "<ul>\\1</ul>", paste(body, collapse = "\n"), perl = TRUE)
     paste0('<!DOCTYPE html><html><head><meta charset="utf-8"><title>', esc(title), '</title>',
-      '<style>body{font-family:"Helvetica Neue",Arial,"Hiragino Sans","Meiryo",sans-serif;max-width:760px;margin:2rem auto;line-height:1.55;color:#22313F}h2{border-bottom:1px solid #d5dde5;padding-bottom:.2rem;margin-top:1.6rem}li{margin-bottom:.35rem}</style></head><body>',
+      '<style>body{font-family:"Helvetica Neue",Arial,"Hiragino Sans","Meiryo",sans-serif;max-width:760px;margin:2rem auto;line-height:1.55;color:#1d2230}h2{border-bottom:1px solid #d5dde5;padding-bottom:.2rem;margin-top:1.6rem}li{margin-bottom:.35rem}</style></head><body>',
       body, '</body></html>')
   }
   output$sw_dl <- downloadHandler(

@@ -39,7 +39,7 @@ shiny::runGitHub("psychometric-planetarium", "russell-kabir", subdir = "app")
 | `app/R/data_japan.R` | Indicator values from the Week 2 slides and their bilingual measurement lenses |
 | `app/R/readings.R` | Reading lists with links |
 | `app/R/helpers.R` | Statistics and 3D helpers |
-| `app/www/lang.js`, `app/www/style.css` | Language switch and styling |
+| `app/www/lang.js`, `app/www/style.css` | Language switch and styling (same design language as Seeing Research Design: Newsreader / IBM Plex, paper and teal) |
 | `.github/workflows/deploy.yml` | Rebuilds and republishes the website whenever `main` changes |
 
 ## Notes on data and sources

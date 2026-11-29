@@ -2,8 +2,8 @@
 
 logistic <- function(x) 1 / (1 + exp(-x))
 
-pal <- list(blue = "#2E5E8C", red = "#C0392B", green = "#2E8B57", gold = "#C9A227",
-            grey = "#7F8C8D", purple = "#6C4F9E", teal = "#1A8A8A", ink = "#22313F")
+pal <- list(blue = "#12877a", red = "#d9542c", green = "#1f8a52", gold = "#e3a127",
+            grey = "#8b93a5", purple = "#6d4fa0", teal = "#3f6e9a", ink = "#1d2230")
 
 alpha_from_R <- function(R) {
   k <- ncol(R); if (k < 2) return(NA_real_)
@@ -49,8 +49,29 @@ scene3d <- function(xt, yt, zt, ...) {
   modifyList(base, list(...))
 }
 
-pl_clean <- function(p) plotly::config(p, displaylogo = FALSE,
-                                       modeBarButtonsToRemove = c("sendDataToCloud", "lasso2d"))
+pl_clean <- function(p) {
+  p <- plotly::layout(p, font = list(family = "IBM Plex Sans, Noto Sans JP, sans-serif", color = "#1d2230"),
+                      paper_bgcolor = "rgba(0,0,0,0)", plot_bgcolor = "rgba(0,0,0,0)",
+                      hoverlabel = list(font = list(family = "IBM Plex Sans, Noto Sans JP, sans-serif")))
+  plotly::config(p, displaylogo = FALSE, modeBarButtonsToRemove = c("sendDataToCloud", "lasso2d"))
+}
+
+# Start-page cards (Seeing Research Design style); clicking one opens its tab
+home_cards <- function() {
+  cards <- list(
+    c("t1", "01", "Japan indicators", "日本の指標", "Nine national indices, each read through a measurement lens.", "九つの全国的な指標を、測定のレンズで読む。"),
+    c("t2", "02", "Edu vs Psych", "教育測定と心理測定", "Keep items for ranking or for learning, and watch α and d trade off.", "順位づけ用か学習検出用か。α と d のトレードオフを見る。"),
+    c("t3", "03", "Data Box", "データボックス", "Cattell's persons × variables × occasions cube and its six techniques.", "人 × 変数 × 機会のキューブと六つの技法。"),
+    c("t4", "04", "Factor space", "因子空間", "Items as vectors on a sphere; rotation, parallel analysis, α and ω.", "球面上のベクトルとしての項目。回転、平行分析、α と ω。"),
+    c("t5", "05", "IRT", "項目反応理論", "Two-skill item surfaces, test information, and DIF across EN/JP versions.", "2 技能の項目反応曲面、テスト情報量、英日版間の DIF。"),
+    c("t6", "06", "Construct span", "構成概念の幅", "Bandwidth vs. fidelity: why the highest α is not the best test.", "帯域幅と忠実度：最も高い α が最良のテストとは限らない理由。"),
+    c("t7", "07", "Nomological net", "法則定立ネットワーク", "A construct's meaning as a 3D web; MTMM and MDS maps.", "構成概念の意味を 3D の網として見る。MTMM と MDS。"),
+    c("t8", "08", "Seaworthy?", "耐航性チェック", "Tick the threats to validity and see the holes in the hull.", "妥当性への脅威にチェックを入れ、船体の穴を見る。"),
+    c("t9", "09", "Validation", "妥当化", "Build a validity argument from Boateng's nine steps.", "Boateng の 9 ステップから妥当性の論証を組み立てる。"),
+    c("t10", "10", "Psycholinguistics", "心理言語学", "Book chapters as constructs; a critical-period surface.", "教科書の各章を構成概念として読む。臨界期の曲面。"))
+  lapply(cards, function(x) div(class = "home-card", onclick = sprintf("PP.go('%s')", x[1]),
+    span(class = "card-num", x[2]), h4(L(x[3], x[4])), P(x[5], x[6])))
+}
 
 lens_card <- function(ind) {
   j <- ind$ja
@@ -72,3 +93,6 @@ lens_card <- function(ind) {
 code_box <- function(...) tags$pre(class = "code-box", paste(c(...), collapse = "\n"))
 
 or_ph <- function(x, ph) if (is.null(x) || !nzchar(trimws(x))) ph else x
+
+# Diverging scale in the Seeing Research Design palette (negative = accent orange, positive = teal)
+div_scale <- list(c(0, "#c2412d"), c(.25, "#e9a487"), c(.5, "#f3eee5"), c(.75, "#7cc3b9"), c(1, "#12877a"))

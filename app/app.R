@@ -13,21 +13,32 @@ library(shiny)
 library(bslib)
 library(plotly)
 
-theme <- bs_theme(version = 5, bootswatch = "flatly", primary = "#2E5E8C",
-                  base_font = font_collection("Helvetica Neue", "Arial", "Hiragino Sans", "Meiryo", "sans-serif"))
+theme <- bs_theme(version = 5, primary = "#12877a", bg = "#fbf8f3", fg = "#1d2230",
+                  base_font = font_collection("IBM Plex Sans", "Noto Sans JP", "system-ui", "sans-serif"),
+                  heading_font = font_collection("Newsreader", "Georgia", "serif"))
 
 # --------------------------------------------------------------------------- UI
 ui <- page_navbar(
-  title = tagList("Psychometric Planetarium ", tags$span(class = "brand-jp", "心理測定プラネタリウム")),
+  title = tags$span(class = "brand", tags$span(class = "brand-mark", "✦"), " Psychometric Planetarium",
+                    tags$span(class = "brand-jp", "心理測定プラネタリウム")),
+  id = "nav",
   window_title = "Psychometric Planetarium | 心理測定プラネタリウム",
-  theme = theme, fillable = FALSE, bg = "#22313F",
+  theme = theme, fillable = FALSE,
   header = tags$head(
     tags$script(HTML("(function(){var l='both';try{l=localStorage.getItem('pp-lang')||'both';}catch(e){}document.documentElement.classList.add('lang-'+l);})();")),
+    tags$link(rel = "preconnect", href = "https://fonts.googleapis.com"),
+    tags$link(rel = "stylesheet", href = "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&display=swap"),
     tags$link(rel = "stylesheet", href = "style.css"),
     tags$script(src = "lang.js")),
 
   # ---- 0 Start -----------------------------------------------------------
-  nav_panel(L("Start", "はじめに"),
+  nav_panel(L("Start", "はじめに"), value = "t0",
+    div(class = "home",
+      div(class = "kicker", L("Academic Ability & Competency Design · Hiroshima University", "学力・コンピテンシーデザイン · 広島大学")),
+      h1(span(class = "en", "Measurement, in ", tags$em("three"), " dimensions"), span(class = "ja", lang = "ja", "測定を、", tags$em("三次元"), "で")),
+      P("Turn a correlation matrix, a national index or a test score around in your hands. Each tab is a model you can rotate, break and rebuild, from Cattell's data box to a validity-threat checklist.",
+        "相関行列、全国的な指標、テストの得点を手に取って回してみよう。各タブは回転させ、壊し、組み立て直せるモデルです。キャッテルのデータボックスから妥当性脅威のチェックリストまで。", cls = "lede"),
+      div(class = "cards", home_cards()),
     layout_columns(col_widths = c(7, 5),
       card(card_header(L("How this app fits the two courses", "授業との対応")),
         P("This app links three things: the indices that describe Japanese education (access, equality, progress), the difference between educational (edumetric) and psychometric measurement, and the 3D models psychometricians use to think about constructs, items, persons and occasions.",
@@ -53,10 +64,11 @@ ui <- page_navbar(
           "右上の EN / EN+日 / 日本語 で表示言語を切り替えられます。3D の図はドラッグで回転、スクロールで拡大縮小、ダブルクリックで元に戻ります。データはブラウザ内でシミュレーションされ、外部には送信されません。", cls = "small-note"),
         P("Transferred ideas: Revelle's Personality Project (data box, factor space, psych workflows) and Seaboat's validity-threat checklist, anchored in Boateng et al. (2018) and Isaacs (2025).",
           "取り入れたアイデア：Revelle の Personality Project（データボックス、因子空間、psych パッケージ）と Seaboat の妥当性脅威チェックリスト。Boateng ら（2018）と Isaacs（2025）を土台にしています。", cls = "small-note")))
+    )
   ),
 
   # ---- 1 Japan indicators ------------------------------------------------
-  nav_panel(L("1 Japan indicators", "1 日本の指標"),
+  nav_panel(L("1 Japan indicators", "1 日本の指標"), value = "t1",
     navset_card_tab(
       nav_panel(L("Indicator explorer", "指標エクスプローラー"),
         layout_sidebar(
@@ -111,7 +123,7 @@ ui <- page_navbar(
   ),
 
   # ---- 2 Educational vs psychometric -------------------------------------
-  nav_panel(L("2 Edu vs Psych", "2 教育測定と心理測定"),
+  nav_panel(L("2 Edu vs Psych", "2 教育測定と心理測定"), value = "t2",
     navset_card_tab(
       nav_panel(L("Two dimensions of tests (Carver)", "テストの二つの次元（Carver）"),
         layout_sidebar(
@@ -166,7 +178,7 @@ ui <- page_navbar(
   ),
 
   # ---- 3 Cattell Data Box ------------------------------------------------
-  nav_panel(L("3 Data Box", "3 データボックス"),
+  nav_panel(L("3 Data Box", "3 データボックス"), value = "t3",
     layout_sidebar(
       sidebar = sidebar(width = 330,
         rb("db_tech", L("Correlational technique (Cattell)", "相関の技法（キャッテル）"), c("R", "Q", "P", "O", "S", "T"),
@@ -190,7 +202,7 @@ ui <- page_navbar(
   ),
 
   # ---- 4 Factor space ----------------------------------------------------
-  nav_panel(L("4 Factor space", "4 因子空間"),
+  nav_panel(L("4 Factor space", "4 因子空間"), value = "t4",
     layout_sidebar(
       sidebar = sidebar(width = 310,
         sliderInput("fa_k", L("True factors", "真の因子数"), 2, 3, 3, step = 1),
@@ -226,7 +238,7 @@ ui <- page_navbar(
   ),
 
   # ---- 5 IRT ------------------------------------------------------------
-  nav_panel(L("5 IRT", "5 項目反応理論"),
+  nav_panel(L("5 IRT", "5 項目反応理論"), value = "t5",
     navset_card_tab(
       nav_panel(L("Multidimensional item surface", "多次元の項目反応曲面"),
         layout_sidebar(
@@ -271,7 +283,7 @@ ui <- page_navbar(
   ),
 
   # ---- 6 Construct span -------------------------------------------------
-  nav_panel(L("6 Construct span", "6 構成概念の幅"),
+  nav_panel(L("6 Construct span", "6 構成概念の幅"), value = "t6",
     layout_sidebar(
       sidebar = sidebar(width = 330,
         textAreaInput("cs_facets", L("Facets of the construct domain (one per line)", "構成概念の領域の側面（1 行に 1 つ）"),
@@ -289,7 +301,7 @@ ui <- page_navbar(
   ),
 
   # ---- 7 Nomological network & MTMM -------------------------------------
-  nav_panel(L("7 Nomological net", "7 法則定立ネットワーク"),
+  nav_panel(L("7 Nomological net", "7 法則定立ネットワーク"), value = "t7",
     navset_card_tab(
       nav_panel(L("Nomological network", "法則定立ネットワーク"),
         layout_sidebar(
@@ -322,10 +334,10 @@ ui <- page_navbar(
   ),
 
   # ---- 8 Seaworthy -------------------------------------------------------
-  nav_panel(L("8 Seaworthy?", "8 耐航性チェック"), sw_ui()),
+  nav_panel(L("8 Seaworthy?", "8 耐航性チェック"), sw_ui(), value = "t8"),
 
   # ---- 9 Validation workbench --------------------------------------------
-  nav_panel(L("9 Validation", "9 妥当化"),
+  nav_panel(L("9 Validation", "9 妥当化"), value = "t9",
     navset_card_tab(
       nav_panel(L("Validity argument builder", "妥当性の論証ビルダー"),
         layout_columns(col_widths = c(4, 4, 4),
@@ -391,7 +403,7 @@ ui <- page_navbar(
   ),
 
   # ---- 10 Psycholinguistics lab ------------------------------------------
-  nav_panel(L("10 Psycholinguistics", "10 心理言語学"),
+  nav_panel(L("10 Psycholinguistics", "10 心理言語学"), value = "t10",
     navset_card_tab(
       nav_panel(L("Chapters → constructs", "章 → 構成概念"),
         layout_sidebar(
@@ -416,7 +428,7 @@ ui <- page_navbar(
   ),
 
   # ---- Readings ------------------------------------------------------------
-  nav_panel(L("Readings", "文献"),
+  nav_panel(L("Readings", "文献"), value = "read",
     layout_columns(col_widths = c(6, 6),
       card(card_header(L("Basic Study (WNB23504), 2026 syllabus", "学力・コンピテンシーデザイン基礎研究（WNB23504）2026 年度シラバス")),
            render_readings(subset(readings, section == "Basic (WNB23504)")),
@@ -687,7 +699,7 @@ server <- function(input, output, session) {
       add_trace(data = g[!selg, ], x = ~p, y = ~v, z = ~o, type = "scatter3d", mode = "markers",
                 marker = list(size = 2, color = "#B0B7BF", opacity = .25), hoverinfo = "none") |>
       add_trace(data = g[selg, ], x = ~p, y = ~v, z = ~o, type = "scatter3d", mode = "markers",
-                marker = list(size = 4.5, color = ~val, colorscale = "RdBu", reversescale = TRUE, showscale = FALSE),
+                marker = list(size = 4.5, color = ~val, colorscale = div_scale, showscale = FALSE),
                 text = ~sprintf("%s %d · %s · %s %d<br>%.2f", tt("Person", "人"), p, vn[v], tt("week", "週"), o, val), hoverinfo = "text") |>
       layout(showlegend = FALSE,
              scene = list(xaxis = list(title = tt("Persons", "人")), yaxis = list(title = "", tickvals = 1:6, ticktext = db_short()),
@@ -695,7 +707,7 @@ server <- function(input, output, session) {
   })
   output$db_heat <- renderPlotly({
     s <- db_slice(); R <- suppressWarnings(cor(s$M)); dimnames(R) <- list(s$lab, s$lab)
-    plot_ly(x = s$lab, y = s$lab, z = R, type = "heatmap", colorscale = "RdBu", zmin = -1, zmax = 1, reversescale = TRUE,
+    plot_ly(x = s$lab, y = s$lab, z = R, type = "heatmap", colorscale = div_scale, zmin = -1, zmax = 1,
             hovertemplate = "%{y} × %{x}: r = %{z:.2f}<extra></extra>") |>
       layout(yaxis = list(autorange = "reversed"), xaxis = list(tickangle = -40)) |> pl_clean()
   })
@@ -740,7 +752,7 @@ server <- function(input, output, session) {
     seg <- do.call(rbind, lapply(1:nrow(df), function(i) data.frame(x = c(0, df$x[i], NA), y = c(0, df$y[i], NA), z = c(0, df$z[i], NA), f = df$f[i])))
     cols <- c(pal$blue, pal$red, pal$green)
     plot_ly() |>
-      add_trace(data = sphere_wire(), x = ~x, y = ~y, z = ~z, type = "scatter3d", mode = "lines", line = list(color = "rgba(120,120,120,.18)", width = 1), hoverinfo = "none", showlegend = FALSE) |>
+      add_trace(data = sphere_wire(), x = ~x, y = ~y, z = ~z, type = "scatter3d", mode = "lines", line = list(color = "rgba(29,34,48,.12)", width = 1), hoverinfo = "none", showlegend = FALSE) |>
       add_trace(data = seg, x = ~x, y = ~y, z = ~z, color = ~f, colors = cols, type = "scatter3d", mode = "lines", line = list(width = 5), showlegend = FALSE, hoverinfo = "none") |>
       add_trace(data = df, x = ~x, y = ~y, z = ~z, color = ~f, colors = cols, type = "scatter3d", mode = "markers+text", text = ~item,
                 marker = list(size = 4), hovertext = ~sprintf("%s: (%.2f, %.2f, %.2f) h² = %.2f", item, x, y, z, x^2 + y^2 + z^2), hoverinfo = "text") |>
@@ -960,7 +972,7 @@ server <- function(input, output, session) {
     tl <- c(rel = tt("reliability", "信頼性"), val = tt("VALIDITY diagonal (same trait, different method)", "妥当性の対角（同じ特性・異なる方法）"),
             htmm = tt("heterotrait–monomethod", "異特性・同方法"), hthm = tt("heterotrait–heteromethod", "異特性・異方法"))
     txt <- matrix(tl[m$type], 9, 9)
-    plot_ly(x = lab, y = lab, z = R, type = "heatmap", colorscale = "RdBu", reversescale = TRUE, zmin = -1, zmax = 1,
+    plot_ly(x = lab, y = lab, z = R, type = "heatmap", colorscale = div_scale, zmin = -1, zmax = 1,
             text = txt, hovertemplate = "%{y} × %{x}<br>r = %{z:.2f}<br>%{text}<extra></extra>") |>
       add_annotations(x = rep(lab, each = 9), y = rep(lab, 9), text = sprintf("%.2f", as.vector(t(R))), showarrow = FALSE,
                       font = list(size = 10, color = ifelse(as.vector(t(m$type)) == "val", "#000", "#555"))) |>

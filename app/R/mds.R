@@ -212,7 +212,7 @@ mds_server <- function(input, output, session, tt, lg) {
   output$mds_eig <- renderPlotly({
     f <- mds_fit(); k <- f$k
     plot_ly(x = seq_along(f$ev), y = f$ev, type = "bar",
-            marker = list(color = ifelse(seq_along(f$ev) <= k, pal$blue, "#BFC9D2"))) |>
+            marker = list(color = ifelse(seq_along(f$ev) <= k, pal$blue, "#d9d3c7"))) |>
       layout(title = list(text = tt("Share of variance per dimension (metric)", "次元ごとの分散の割合（計量）"), font = list(size = 11)),
              xaxis = list(title = "", dtick = 1), yaxis = list(title = "", tickformat = ".0%"), margin = list(t = 30)) |> pl_clean()
   })

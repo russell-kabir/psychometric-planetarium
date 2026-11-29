@@ -30,6 +30,10 @@ window.PP = window.PP || {};
     // plotly charts keep their size when hidden text changes; nudge them to re-layout
     setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 60);
   };
+  PP.go = function (v) {
+    const a = document.querySelector('.navbar a[data-value="' + v + '"]');
+    if (a) { a.click(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  };
   new MutationObserver(function (muts) {
     for (const m of muts) for (const n of m.addedNodes) if (n.nodeType === 1 && n.querySelectorAll) relabel(n.tagName === "OPTION" ? n.parentNode : n);
   }).observe(document.documentElement, { childList: true, subtree: true });
