@@ -34,3 +34,5 @@ make_tt <- function(input) {
     if (identical(l, "en")) en else if (identical(l, "ja")) ja else paste0(en, sep, ja)
   }
 }
+# One <li> holding both languages (for numbered lists, so EN+日 doesn't double the numbering)
+LIo <- function(en, ja) tags$li(span(class = "en", en), div(class = "ja", lang = "ja", ja))

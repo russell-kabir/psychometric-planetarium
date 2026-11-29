@@ -40,7 +40,7 @@ ui <- page_navbar(
             tags$tr(tags$td(L("3 Cattell Data Box", "3 キャッテルのデータボックス")), tags$td(L("L14 social ecologies of motivation", "第14回 動機づけの社会的生態")), tags$td(L("L5–6 big data challenge", "第5〜6回 ビッグデータ・チャレンジ"))),
             tags$tr(tags$td(L("4 Factor space · 5 IRT", "4 因子空間・5 IRT")), tags$td(L("L13 psychological literacy", "第13回 心理学リテラシー")), tags$td(L("L11–12 design your own items", "第11〜12回 項目を作る"))),
             tags$tr(tags$td(L("6 Construct span", "6 構成概念の幅")), tags$td(L("L11–12 intercultural competence, SEL", "第11〜12回 異文化間能力、SEL")), tags$td(L("L7–10 self-views; Bloom", "第7〜10回 自己観、ブルーム"))),
-            tags$tr(tags$td(L("7 Nomological net · MTMM", "7 法則定立ネットワーク・MTMM")), tags$td(L("L11–12 Guo et al. multi-informant", "第11〜12回 Guo らの多評定者")), tags$td(L("L7–8 creativity; L13–14 innovation", "第7〜8回 創造性、第13〜14回 イノベーション"))),
+            tags$tr(tags$td(L("7 Nomological net · MTMM · MDS", "7 法則定立ネットワーク・MTMM・MDS")), tags$td(L("L11–12 Guo et al. multi-informant", "第11〜12回 Guo らの多評定者")), tags$td(L("L7–8 creativity; L13–14 innovation", "第7〜8回 創造性、第13〜14回 イノベーション"))),
             tags$tr(tags$td(L("8 Seaworthy? · 9 Validation", "8 耐航性チェック・9 妥当化")), tags$td(L("L15 presentations", "第15回 発表")), tags$td(L("L15 presentations; makeup questions", "第15回 発表、補講課題"))),
             tags$tr(tags$td(L("10 Psycholinguistics lab", "10 心理言語学ラボ")), tags$td(L("L3–4 reading wars", "第3〜4回 リーディング論争")), tags$td(L("L5–6 Hartshorne et al. (2018) GJT data", "第5〜6回 Hartshorne ら（2018）の文法性判断データ")))
           ))),
@@ -316,7 +316,8 @@ ui <- page_navbar(
               "特性：スピーキング不安、自己効力感、コミュニケーションへの積極性。方法：自己報告、教員評定、行動観察（Guo ら, 2022 の多評定者を参照）。", cls = "small-note")),
           layout_columns(col_widths = c(7, 5),
             card(plotlyOutput("mt_heat", height = "500px")),
-            card(uiOutput("mt_text")))))
+            card(uiOutput("mt_text"))))),
+      mds_ui()
     )
   ),
 
@@ -979,6 +980,8 @@ server <- function(input, output, session) {
       P("Guo et al. (2022) use multiple informants (self, parent, teacher) for exactly this reason.", "Guo ら（2022）が複数の評定者（本人、保護者、教員）を用いるのはまさにこのためである。", cls = "small-note"))
   })
 
+  mds_server(input, output, session, tt, lg)
+
   # =================== 8 Seaworthy ===================
   sw_server(input, output, session)
 
@@ -1029,7 +1032,7 @@ server <- function(input, output, session) {
       P(paste("Evidence in hand:", if (length(input$vw_ev)) paste(input$vw_ev, collapse = ", ") else "none yet"),
         paste0("手元の証拠：", if (length(input$vw_ev)) paste(ev_lab[input$vw_ev], collapse = "、") else "まだなし")),
       h6(L("Priority gaps", "優先して埋めるべき点")),
-      tags$ol(lapply(head(g, 6), function(x) LI(x[1], x[2]))))
+      tags$ol(lapply(head(g, 6), function(x) LIo(x[1], x[2]))))
   })
   output$vw_dl <- downloadHandler(
     filename = function() paste0("validity_argument_", gsub("[^A-Za-z0-9]", "_", ifelse(nzchar(input$vw_name %||% ""), input$vw_name, "student")), ".md"),

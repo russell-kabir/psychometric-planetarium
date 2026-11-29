@@ -42,3 +42,4 @@ html.lang-both .nav-tabs .nav-link span.ja { font-size: .85em; color: var(--mute
 .rating-row .shiny-input-container { margin-bottom: .3rem; }
 .sw-summary h6 { margin-top: .7rem; margin-bottom: .2rem; }
 .credit { font-size: .82rem; color: var(--muted); }
+html.lang-both li > div.ja { color: var(--muted); font-size: .93em; margin-top: 0; }

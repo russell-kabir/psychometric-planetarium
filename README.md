@@ -17,7 +17,7 @@ The app runs entirely in your browser, so there is nothing to install and no dat
 | 4 | Factor space 因子空間 | Items as vectors on the unit sphere, varimax/promax, scree vs. parallel analysis, α and ω, psych/lavaan code |
 | 5 | IRT 項目反応理論 | Compensatory and non-compensatory MIRT surfaces, item/test information, DIF between English and Japanese versions |
 | 6 | Construct span 構成概念の幅 | Exact bandwidth–fidelity surfaces: α vs. validity against broad and narrow criteria as span and depth change |
-| 7 | Nomological net 法則定立ネットワーク | 3D network (FLCA, GJT, AUT presets) with expected vs. observed r and confidence intervals; MTMM matrix with Campbell–Fiske checks |
+| 7 | Nomological net 法則定立ネットワーク | 3D network (FLCA, GJT, AUT presets) with expected vs. observed r and confidence intervals; MTMM matrix with Campbell–Fiske checks; MDS map (metric/nonmetric, 2D/3D, stress, Shepard plot) of the MTMM matrix, a simulated L2 vowel-perception example, or a pasted matrix |
 | 8 | Seaworthy? 耐航性チェック | Tick threats to construct, statistical-conclusion, internal and external validity (Seaboat items), plus educational assessment-use threats. Rate each validity 1–7, see the hull, and download a report in EN, JA or both |
 | 9 | Validation 妥当化 | Validity-argument builder from Boateng et al.'s 9 steps and Isaacs's validity types, the makeup-assignment questions, and a 10-item "which validity is it?" quiz |
 | 10 | Psycholinguistics 心理言語学 | Steinberg & Sciarini chapters mapped to constructs and threats; a critical-period surface in the style of Hartshorne et al. (2018) |
@@ -34,6 +34,7 @@ shiny::runGitHub("psychometric-planetarium", "russell-kabir", subdir = "app")
 |---|---|
 | `app/app.R` | UI and server for all tabs |
 | `app/R/i18n.R` | Bilingual helpers: `L()`, `P()`, `LI()`, `Lc()` (same pattern as Seeing Research Design), radio/checkbox wrappers, and `make_tt()` for plot labels |
+| `app/R/mds.R` | MDS map: MTMM-implied matrix, simulated vowel dissimilarities, paste parser, metric/nonmetric MDS with stress |
 | `app/R/seaworthy.R` | Seaworthy? checklist: threat items (EN/JA), hull drawing, report builder |
 | `app/R/data_japan.R` | Indicator values from the Week 2 slides and their bilingual measurement lenses |
 | `app/R/readings.R` | Reading lists with links |
