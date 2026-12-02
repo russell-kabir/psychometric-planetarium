@@ -402,7 +402,8 @@ ui <- page_navbar(
             textAreaInput("q2d", L("(d) In what ways do these concepts apply to your research project?", "(d) これらの概念は、あなたの研究プロジェクトにどのように当てはまりますか？"), rows = 3, width = "100%"),
             P("Hint for (a): open tab 6 Construct span and compare the α surface with the broad-validity surface.", "(a) のヒント：タブ 6「構成概念の幅」を開き、α の曲面と広い基準の妥当性の曲面を比べよう。", cls = "small-note")))),
       nav_panel(L("Which validity is it?", "どの妥当性？"),
-        card(uiOutput("quiz_ui"), actionButton("quiz_check", L("Check answers", "答え合わせ"), class = "btn-primary"), uiOutput("quiz_fb")))
+        card(uiOutput("quiz_ui"), actionButton("quiz_check", L("Check answers", "答え合わせ"), class = "btn-primary"), uiOutput("quiz_fb"))),
+      youden_ui()
     )
   ),
 
@@ -1005,6 +1006,7 @@ server <- function(input, output, session) {
   cos_server(input, output, session, tt, lg)
   mlm_server(input, output, session, tt, lg)
   causal_server(input, output, session, tt, lg)
+  youden_server(input, output, session, tt, lg)
   concepts_server(input, output, session, tt, lg)
   dialect_server(input, output, session, tt, lg)
   dz_server(input, output, session, tt, lg)

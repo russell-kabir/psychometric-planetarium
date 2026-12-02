@@ -249,6 +249,12 @@ gloss <- list(
      "Predictive precedence, not causation: a hidden driver can produce it. Useful for diary and intensive longitudinal data.",
      "因果ではなく予測の先行性である。隠れた要因でも生じうる。日誌法や集中的縦断データで役立つ。",
      c("t13"), list(DOI("10.2307/1912791", "Granger (1969), Investigating causal relations by econometric models"))),
+  gl("Youden's J and the ROC curve", "ユーデンの J と ROC 曲線", "meth",
+     "The ROC curve plots sensitivity against 1 − specificity at every cut-off; the AUC is the probability that a random positive scores beyond a random negative. Youden's J = sensitivity + specificity − 1 is the vertical distance from the chance line; the cut-off that maximizes it is a common 'optimal' threshold (Youden, 1950).",
+     "ROC 曲線は、すべてのカットオフで感度を 1 − 特異度に対してプロットしたもの。AUC は、無作為に選んだ陽性者が無作為に選んだ陰性者より極端な得点をとる確率である。ユーデンの J = 感度 + 特異度 − 1 はチャンス線からの縦の距離で、それを最大にするカットオフがよく「最適」な閾値とされる（Youden, 1950）。",
+     "A cut-off turns a score into a decision, so it is a validity question about use: it needs a trustworthy criterion, it ignores costs and prevalence unless you weight it, and it is optimistic in the sample that chose it.",
+     "カットオフは得点を判断に変えるので、使用についての妥当性の問題である。信頼できる基準が必要で、重みづけしない限りコストと有病率を無視し、それを選んだ標本では楽観的になる。",
+     c("t9", "t2"), list(DOI("10.1002/bimj.200410135", "Fluss, Faraggi & Reiser (2005), Estimation of the Youden index"), DOI("10.1093/aje/kwj063", "Perkins & Schisterman (2006), The inconsistency of 'optimal' cutpoints"))),
   gl("Monty Hall problem", "モンティ・ホール問題", "meth",
      "Pick one of three doors; the host, who knows where the car is, opens a goat door and offers a switch. Switching wins 2/3 of the time.",
      "3つのドアから1つを選ぶ。車の場所を知っている司会者がヤギのドアを開け、乗り換えを勧める。乗り換えると 2/3 の確率で勝つ。",
@@ -275,7 +281,7 @@ gloss <- list(
                          DOI("10.3389/fpsyg.2010.00163", "Kitayama et al. (2010), Independence and interdependence predict health and wellbeing"))))
 gl_dom <- list(phil = c("Philosophy of science & mind", "科学哲学・心の哲学"), meth = c("Methods & measurement", "方法と測定"), wb = c("Well-being", "ウェルビーイング"))
 tab_name <- c(t1 = "1 Japan indicators", t2 = "2 Edu vs Psych", t3 = "3 Data Box", t4 = "4 Factor space", t5 = "5 IRT", t6 = "6 Construct span", t7 = "7 Nomological net",
-              t8 = "8 Seaworthy?", t9 = "9 Validation", t10 = "10 Psycholinguistics", t11 = "11 Desiderata", t12 = "12 Multilevel", t13 = "13 Causal", t14 = "14 Concepts")
+              t8 = "8 Seaworthy?", t9 = "9 Validation (incl. Youden's J)", t10 = "10 Psycholinguistics", t11 = "11 Desiderata", t12 = "12 Multilevel", t13 = "13 Causal", t14 = "14 Concepts")
 
 # ---- UI -------------------------------------------------------------------------------
 concepts_ui <- function() {

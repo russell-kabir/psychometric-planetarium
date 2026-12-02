@@ -251,3 +251,15 @@ a.gl-tab:hover { background: var(--treat); color: #fff; }
 .wb-flourishing { background: #e6f3ec; color: #1f5f3c; }
 .wb-moderate { background: var(--paper-2); color: var(--ink-2); }
 .wb-languishing { background: #fbeae6; color: #8c2f1e; }
+
+/* ---------- Youden's J ---------- */
+.yj-tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 12px; }
+@media (max-width: 1100px) { .yj-tiles { grid-template-columns: repeat(3, 1fr); } }
+.yj-tiles .stat-v { font-size: 1.35rem; }
+.yj-tiles .stat-cur { border-top-color: var(--ink); }
+.yj-tiles .stat-cost { border-top-color: var(--violet); }
+table.yj-cm td, table.yj-cm th { text-align: center; vertical-align: middle; font-size: .9rem; }
+table.yj-cm td { font-family: "Newsreader", Georgia, serif; font-size: 1.3rem; }
+table.yj-cm td small { font-family: var(--sans, inherit); font-size: .72rem; color: var(--muted); display: block; }
+td.cm-tp, td.cm-tn { background: #e6f3ec; } td.cm-fp, td.cm-fn { background: #fbeae6; }
+ul.yj-notes li { font-size: .84rem; margin-bottom: .4rem; }

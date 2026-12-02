@@ -79,6 +79,17 @@ readings <- rbind(
   rd("Advanced (WNB24054)", "Camacho, M. (2016). David Kelley: From design to design thinking at Stanford and IDEO. She Ji, 2(1), 88–101.",
      "David Kelley: From design to design thinking at Stanford and IDEO",
      doi = "10.1016/j.sheji.2016.01.009", oa = TRUE),
+  # ---- Cut-scores and Youden's J (tab 9) ----------------------------------------
+  rd("Measurement core", "Youden, W. J. (1950). Index for rating diagnostic tests. Cancer, 3(1), 32–35.",
+     "Index for rating diagnostic tests", doi = "10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3", tabs = "Validation"),
+  rd("Measurement core", "Fluss, R., Faraggi, D., & Reiser, B. (2005). Estimation of the Youden index and its associated cutoff point. Biometrical Journal, 47(4), 458–472.",
+     "Estimation of the Youden index and its associated cutoff point", doi = "10.1002/bimj.200410135", tabs = "Validation"),
+  rd("Measurement core", "Perkins, N. J., & Schisterman, E. F. (2006). The inconsistency of \"optimal\" cutpoints obtained using two criteria based on the receiver operating characteristic curve. American Journal of Epidemiology, 163(7), 670–675.",
+     "The inconsistency of 'optimal' cutpoints", doi = "10.1093/aje/kwj063", url = "https://pmc.ncbi.nlm.nih.gov/articles/PMC1444894/", oa = TRUE, tabs = "Validation"),
+  rd("Measurement core", "Ewald, B. (2006). Post hoc choice of cut points introduced bias to diagnostic research. Journal of Clinical Epidemiology, 59(8), 798–801.",
+     "Post hoc choice of cut points introduced bias to diagnostic research", doi = "10.1016/j.jclinepi.2005.11.025", tabs = "Validation"),
+  rd("Measurement core", "Cohen, J. F., et al. (2016). STARD 2015 guidelines for reporting diagnostic accuracy studies: Explanation and elaboration. BMJ Open, 6(11), e012799.",
+     "STARD 2015: explanation and elaboration", doi = "10.1136/bmjopen-2016-012799", oa = TRUE, tabs = "Validation"),
   # ---- Causal reasoning (tab 13) and concepts (tab 14) --------------------------
   rd("Measurement core", "Rohrer, J. M. (2018). Thinking clearly about correlations and causation: Graphical causal models for observational data. Advances in Methods and Practices in Psychological Science, 1(1), 27–42.",
      "Thinking clearly about correlations and causation", doi = "10.1177/2515245917745629", oa = TRUE, tabs = "Causal"),
