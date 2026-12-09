@@ -263,3 +263,8 @@ table.yj-cm td { font-family: "Newsreader", Georgia, serif; font-size: 1.3rem; }
 table.yj-cm td small { font-family: var(--sans, inherit); font-size: .72rem; color: var(--muted); display: block; }
 td.cm-tp, td.cm-tn { background: #e6f3ec; } td.cm-fp, td.cm-fn { background: #fbeae6; }
 ul.yj-notes li { font-size: .84rem; margin-bottom: .4rem; }
+
+/* ---------- Data Box → Σ step-through ---------- */
+.bx-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.bx-tiles .stat-v { font-size: 1.35rem; }
+#bx_step .shiny-options-group { display: flex; flex-wrap: wrap; gap: 4px 14px; }

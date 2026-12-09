@@ -181,6 +181,8 @@ ui <- page_navbar(
 
   # ---- 3 Cattell Data Box ------------------------------------------------
   nav_panel(L("3 Data Box", "3 データボックス"), value = "t3",
+    navset_card_tab(
+    nav_panel(L("Six techniques", "六つの技法"),
     layout_sidebar(
       sidebar = sidebar(width = 330,
         rb("db_tech", L("Correlational technique (Cattell)", "相関の技法（キャッテル）"), c("R", "Q", "P", "O", "S", "T"),
@@ -200,6 +202,8 @@ ui <- page_navbar(
         card(card_header(L("The data box: persons × variables × occasions", "データボックス：人 × 変数 × 機会")), plotlyOutput("db_cube", height = "460px")),
         card(card_header(uiOutput("db_title", inline = TRUE)), plotlyOutput("db_heat", height = "460px"))),
       card(uiOutput("db_text"))
+    )),
+    bx_ui()
     )
   ),
 
@@ -1007,6 +1011,7 @@ server <- function(input, output, session) {
   mlm_server(input, output, session, tt, lg)
   causal_server(input, output, session, tt, lg)
   youden_server(input, output, session, tt, lg)
+  bx_server(input, output, session, tt, lg)
   concepts_server(input, output, session, tt, lg)
   dialect_server(input, output, session, tt, lg)
   dz_server(input, output, session, tt, lg)

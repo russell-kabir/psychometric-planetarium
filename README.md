@@ -13,7 +13,7 @@ The app runs entirely in your browser, so there is nothing to install and no dat
 |---|-----|------------------|
 | 1 | Japan indicators 日本の指標 | Explore nine indices from the Week 2 lecture (access, equality, progress, wellbeing). Each has a "measurement lens": the construct it is read as, its denominator, its validity threats, and how it could be measured better. Also a 3D pathway ribbon (gender × pathway × year), a 3D indicator-quality cube to re-rate, a reform timeline, and a **click-through MEXT Course of Study (Foreign Languages) timeline**, 1947 to the current revision deliberations. Each of 13 stops gives the key changes, what they mean for measurement, a discussion question, sources, and a provisional 0–3 alignment profile against the CEFR / CEFR Companion Volume, the four OECD PISA 2018 Global Competence dimensions, the OECD Learning Compass 2030 and UNESCO GCED (the ratings are discussion starters, meant to be challenged) |
 | 2 | Edu vs Psych 教育測定と心理測定 | Carver's two dimensions of tests: keep items for ranking vs. for detecting learning, then compare α and pre–post d. A hensachi calculator contrasts norm- and criterion-referenced scores |
-| 3 | Data Box データボックス | Cattell's persons × variables × occasions cube; pick R/Q/P/O/S/T and the slice lights up with its correlation matrix |
+| 3 | Data Box データボックス | Cattell's persons × variables × occasions cube; pick R/Q/P/O/S/T and the slice lights up with its correlation matrix. Includes **From the box to Σ = ΛΦΛ′ + Θ**: a six-step companion to the class worksheet (slice → z-scores → R = Z′Z/n as averaged products → loading sliders and least-squares fit → residuals and df → between- vs within-person slices of a simulated box, i.e. ergodicity) |
 | 4 | Factor space 因子空間 | Items as vectors on the unit sphere, varimax/promax, scree vs. parallel analysis, α and ω, psych/lavaan code |
 | 5 | IRT 項目反応理論 | Compensatory and non-compensatory MIRT surfaces, item/test information, DIF between English and Japanese versions |
 | 6 | Construct span 構成概念の幅 | Exact bandwidth–fidelity surfaces: α vs. validity against broad and narrow criteria as span and depth change |
@@ -41,6 +41,7 @@ shiny::runGitHub("psychometric-planetarium", "russell-kabir", subdir = "app")
 | `app/R/mds.R` | MDS map: MTMM-implied matrix, simulated vowel dissimilarities, paste parser, metric/nonmetric MDS with stress |
 | `app/R/desiderata.R`, `app/R/desid_tab.R` | Paraphrased reviewer desiderata (with chapter, item and page numbers), cross-references, write-up builder |
 | `app/R/dialect.R` | Dialect space: simulated dialect vowels, file loader, normalization, dialect MDS |
+| `app/R/boxsigma.R` | Tab 3 sub-tab: worksheet numbers built in, R/P/Q slices, ΛΦΛ′ + Θ with ULS fit, residuals, ergodicity demo |
 | `app/R/youden.R` | Tab 9 sub-tab: ROC, AUC (Hanley–McNeil CI), Youden's J, cost-weighted cut-off, bootstrap and validation of the cut-off |
 | `app/R/causal.R` | Tab 13: DAG engine (path enumeration, back-door criterion, minimal sets, simulation), Bradford Hill, CLPM, Granger, Monty Hall |
 | `app/R/concepts.R` | Tab 14: glossary data and cards, variable types, Bronfenbrenner/levels, Keyes/Ryff well-being |
