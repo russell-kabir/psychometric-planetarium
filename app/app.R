@@ -207,6 +207,9 @@ ui <- page_navbar(
     )
   ),
 
+  # ---- 3b Matrix lab (app/R/matrix.R) ------------------------------------
+  mx_ui(),
+
   # ---- 4 Factor space ----------------------------------------------------
   nav_panel(L("4 Factor space", "4 因子空間"), value = "t4",
     layout_sidebar(
@@ -1012,6 +1015,7 @@ server <- function(input, output, session) {
   causal_server(input, output, session, tt, lg)
   youden_server(input, output, session, tt, lg)
   bx_server(input, output, session, tt, lg)
+  mx_server(input, output, session, tt, lg)
   concepts_server(input, output, session, tt, lg)
   dialect_server(input, output, session, tt, lg)
   dz_server(input, output, session, tt, lg)

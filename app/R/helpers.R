@@ -62,6 +62,7 @@ home_cards <- function() {
     c("t1", "01", "Japan indicators", "日本の指標", "Nine national indices through a measurement lens, plus a click-through Course of Study timeline.", "九つの全国的な指標を測定のレンズで読む。学習指導要領のクリック式年表も。"),
     c("t2", "02", "Edu vs Psych", "教育測定と心理測定", "Keep items for ranking or for learning, and watch α and d trade off.", "順位づけ用か学習検出用か。α と d のトレードオフを見る。"),
     c("t3", "03", "Data Box", "データボックス", "Cattell's persons × variables × occasions cube, its six techniques, and the road from a slice to Σ = ΛΦΛ′ + Θ.", "人 × 変数 × 機会のキューブ、六つの技法、そして面から Σ = ΛΦΛ′ + Θ への道筋。"),
+    c("t3b", "03b", "Matrix lab", "行列ラボ", "Matrices as machines that move arrows: eigenvectors, eigenvalues, multiplication cell by cell, and R rebuilt layer by layer.", "矢印を動かす機械としての行列：固有ベクトル、固有値、セルごとの掛け算、層ごとに組み立て直す R。"),
     c("t4", "04", "Factor space", "因子空間", "Items as vectors on a sphere; rotation, parallel analysis, α and ω.", "球面上のベクトルとしての項目。回転、平行分析、α と ω。"),
     c("t5", "05", "IRT", "項目反応理論", "Two-skill item surfaces, test information, and DIF across EN/JP versions.", "2 技能の項目反応曲面、テスト情報量、英日版間の DIF。"),
     c("t6", "06", "Construct span", "構成概念の幅", "Bandwidth vs. fidelity: why the highest α is not the best test.", "帯域幅と忠実度：最も高い α が最良のテストとは限らない理由。"),
