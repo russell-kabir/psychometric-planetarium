@@ -182,6 +182,7 @@ ui <- page_navbar(
   # ---- 3 Cattell Data Box ------------------------------------------------
   nav_panel(L("3 Data Box", "3 データボックス"), value = "t3",
     navset_card_tab(
+    td_ui(),
     nav_panel(L("Six techniques", "六つの技法"),
     layout_sidebar(
       sidebar = sidebar(width = 330,
@@ -250,6 +251,7 @@ ui <- page_navbar(
   # ---- 5 IRT ------------------------------------------------------------
   nav_panel(L("5 IRT", "5 項目反応理論"), value = "t5",
     navset_card_tab(
+      bl_ui(),
       nav_panel(L("Multidimensional item surface", "多次元の項目反応曲面"),
         layout_sidebar(
           sidebar = sidebar(width = 310,
@@ -1016,6 +1018,9 @@ server <- function(input, output, session) {
   youden_server(input, output, session, tt, lg)
   bx_server(input, output, session, tt, lg)
   mx_server(input, output, session, tt, lg)
+  mb_server(input, output, session, tt, lg)
+  td_server(input, output, session, tt, lg)
+  bl_server(input, output, session, tt, lg)
   concepts_server(input, output, session, tt, lg)
   dialect_server(input, output, session, tt, lg)
   dz_server(input, output, session, tt, lg)

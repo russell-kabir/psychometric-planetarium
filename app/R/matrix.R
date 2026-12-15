@@ -32,8 +32,8 @@ mx_num <- function(x) vapply(x, function(v) { v <- round(v, 3); if (abs(v) < 5e-
 
 # heatmap with a highlighted row, column or cell
 mx_heat <- function(M, rl = rownames(M), cl = colnames(M), row = NULL, col = NULL, cell = NULL, zr = NULL, fmt = "%.2f") {
-  m <- max(abs(M), 1e-9); zr <- zr %||% c(-m, m)
-  v <- as.vector(M); v[abs(v) < .005] <- 0
+  m <- max(abs(M), 1e-9, na.rm = TRUE); zr <- zr %||% c(-m, m)
+  v <- as.vector(M); v[!is.na(v) & abs(v) < .005] <- 0
   box <- function(x0, x1, y0, y1, w = 3) list(type = "rect", xref = "x", yref = "y", x0 = x0, x1 = x1, y0 = y0, y1 = y1, line = list(color = "#1d2230", width = w))
   shp <- list()
   if (!is.null(row)) shp <- c(shp, list(box(-.5, ncol(M) - .5, row - 1.5, row - .5)))
@@ -50,6 +50,21 @@ mx_heat <- function(M, rl = rownames(M), cl = colnames(M), row = NULL, col = NUL
 mx_ui <- function() {
   nav_panel(L("3b Matrix lab", "3b 行列ラボ"), value = "t3b",
     navset_card_tab(
+      mb_ui(),
+      # ---- (b) multiplication ----
+      nav_panel(L("Multiplication, cell by cell", "掛け算をセルごとに"),
+        layout_sidebar(fillable = FALSE, sidebar = sidebar(width = 320,
+            rb("mx_mm", L("Product", "積"), c("c1", "zz", "outer", "lpl"),
+               c("Worksheet C1: [1 2; 3 4] × [5 6; 7 8]", "Z′ × Z (worksheet B–C), then ÷ n", "λ × λ′ (worksheet D): a multiplication table", "(ΛΦ) × Λ′ (worksheet E)"),
+               c("ワークシート C1：[1 2; 3 4] × [5 6; 7 8]", "Z′ × Z（ワークシート B〜C）、その後 ÷ n", "λ × λ′（ワークシート D）：掛け算の九九表", "(ΛΦ) × Λ′（ワークシート E）")),
+            uiOutput("mx_cell_ui"),
+            P("Rule: cell (i, j) of A × B = row i of A, dotted with column j of B. The inner sizes must match: (r × k)(k × c) = (r × c).",
+              "規則：A × B のセル (i, j) ＝ A の第 i 行と B の第 j 列の内積。内側のサイズが一致しなければならない：(r × k)(k × c) = (r × c)。", cls = "small-note")),
+          card(uiOutput("mx_mm_text")),
+          layout_columns(col_widths = c(4, 4, 4),
+            card(card_header(uiOutput("mx_hA", inline = TRUE)), plotlyOutput("mx_A", height = "360px", fill = FALSE)),
+            card(card_header(uiOutput("mx_hB", inline = TRUE)), plotlyOutput("mx_B", height = "360px", fill = FALSE)),
+            card(card_header(uiOutput("mx_hC", inline = TRUE)), plotlyOutput("mx_C", height = "360px", fill = FALSE))))),
       # ---- (a) eigen intuition ----
       nav_panel(L("A matrix moves arrows", "行列は矢印を動かす"),
         layout_sidebar(fillable = FALSE, sidebar = sidebar(width = 320,
@@ -68,20 +83,6 @@ mx_ui <- function() {
                  plotlyOutput("mx_plane", height = "520px", fill = FALSE)),
             card(card_header(L("How much does A turn each arrow?", "A は各矢印をどれだけ回すか")),
                  plotlyOutput("mx_turn", height = "300px", fill = FALSE), uiOutput("mx_eig_text"))))),
-      # ---- (b) multiplication ----
-      nav_panel(L("Multiplication, cell by cell", "掛け算をセルごとに"),
-        layout_sidebar(fillable = FALSE, sidebar = sidebar(width = 320,
-            rb("mx_mm", L("Product", "積"), c("c1", "zz", "outer", "lpl"),
-               c("Worksheet C1: [1 2; 3 4] × [5 6; 7 8]", "Z′ × Z (worksheet B–C), then ÷ n", "λ × λ′ (worksheet D): a multiplication table", "(ΛΦ) × Λ′ (worksheet E)"),
-               c("ワークシート C1：[1 2; 3 4] × [5 6; 7 8]", "Z′ × Z（ワークシート B〜C）、その後 ÷ n", "λ × λ′（ワークシート D）：掛け算の九九表", "(ΛΦ) × Λ′（ワークシート E）")),
-            uiOutput("mx_cell_ui"),
-            P("Rule: cell (i, j) of A × B = row i of A, dotted with column j of B. The inner sizes must match: (r × k)(k × c) = (r × c).",
-              "規則：A × B のセル (i, j) ＝ A の第 i 行と B の第 j 列の内積。内側のサイズが一致しなければならない：(r × k)(k × c) = (r × c)。", cls = "small-note")),
-          card(uiOutput("mx_mm_text")),
-          layout_columns(col_widths = c(4, 4, 4),
-            card(card_header(uiOutput("mx_hA", inline = TRUE)), plotlyOutput("mx_A", height = "360px", fill = FALSE)),
-            card(card_header(uiOutput("mx_hB", inline = TRUE)), plotlyOutput("mx_B", height = "360px", fill = FALSE)),
-            card(card_header(uiOutput("mx_hC", inline = TRUE)), plotlyOutput("mx_C", height = "360px", fill = FALSE))))),
       # ---- (c) eigen-decomposition of R ----
       nav_panel(L("R rebuilt from eigenvectors", "固有ベクトルから R を組み立て直す"),
         layout_sidebar(fillable = FALSE, sidebar = sidebar(width = 320,
