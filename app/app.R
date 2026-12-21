@@ -1021,6 +1021,7 @@ server <- function(input, output, session) {
   mb_server(input, output, session, tt, lg)
   td_server(input, output, session, tt, lg)
   bl_server(input, output, session, tt, lg)
+  dm_server(input, output, session, tt, lg)
   concepts_server(input, output, session, tt, lg)
   dialect_server(input, output, session, tt, lg)
   dz_server(input, output, session, tt, lg)

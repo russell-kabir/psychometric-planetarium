@@ -285,3 +285,19 @@ ul.yj-notes li { font-size: .84rem; margin-bottom: .4rem; }
 .td-cell .ja { display: block; margin: 3px 0 0 !important; font-size: .72rem; line-height: 1.2; }
 .td-formula { font-family: var(--mono); font-size: 1.2rem; margin-bottom: .4rem; }
 .td-formula sub { font-size: .7em; }
+
+/* ---------- Diamond's experimental tradeoffs ---------- */
+.dm-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.dm-table th, .dm-table td { border: 1px solid var(--rule); padding: 6px 8px; vertical-align: top; }
+.dm-table thead th { text-align: center; }
+.dm-col, .dm-row { cursor: pointer; }
+.dm-col:hover, .dm-row:hover { color: var(--treat); }
+.dm-col.on { background: var(--treat); color: #fff; }
+.dm-col.on .dm-sub, .dm-col.on .ja { color: rgba(255,255,255,.85); }
+.dm-sub { font-size: .72rem; font-weight: 400; }
+.dm-table tr.on .dm-row { color: var(--treat); box-shadow: inset 4px 0 0 var(--treat); }
+.dm-table td.on-col { outline: 2px solid var(--ink, #1d2230); outline-offset: -2px; }
+.dm-row { text-align: left; font-weight: 500; width: 34%; }
+.dm-fb { border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.dm-fb.ok { background: var(--treat-soft); }
+.dm-fb.no { background: rgba(194,65,45,.12); }
