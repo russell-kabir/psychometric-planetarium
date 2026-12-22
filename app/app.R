@@ -412,7 +412,9 @@ ui <- page_navbar(
             P("Hint for (a): open tab 6 Construct span and compare the α surface with the broad-validity surface.", "(a) のヒント：タブ 6「構成概念の幅」を開き、α の曲面と広い基準の妥当性の曲面を比べよう。", cls = "small-note")))),
       nav_panel(L("Which validity is it?", "どの妥当性？"),
         card(uiOutput("quiz_ui"), actionButton("quiz_check", L("Check answers", "答え合わせ"), class = "btn-primary"), uiOutput("quiz_fb"))),
-      youden_ui()
+      youden_ui(),
+      nz_ui(),
+      gh_ui()
     )
   ),
 
@@ -1022,6 +1024,12 @@ server <- function(input, output, session) {
   td_server(input, output, session, tt, lg)
   bl_server(input, output, session, tt, lg)
   dm_server(input, output, session, tt, lg)
+  nz_server(input, output, session, tt, lg)
+  rm_server(input, output, session, tt, lg)
+  fk_server(input, output, session, tt, lg)
+  hy_server(input, output, session, tt, lg)
+  sp_server(input, output, session, tt, lg)
+  gh_server(input, output, session, tt, lg)
   concepts_server(input, output, session, tt, lg)
   dialect_server(input, output, session, tt, lg)
   dz_server(input, output, session, tt, lg)

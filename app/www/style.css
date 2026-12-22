@@ -301,3 +301,14 @@ ul.yj-notes li { font-size: .84rem; margin-bottom: .4rem; }
 .dm-fb { border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
 .dm-fb.ok { background: var(--treat-soft); }
 .dm-fb.no { background: rgba(194,65,45,.12); }
+
+/* ---------- Data hygiene sheet ---------- */
+.hy-sheet { border-collapse: collapse; font-family: var(--mono); font-size: .9rem; width: 100%; }
+.hy-sheet th, .hy-sheet td { border: 1px solid var(--rule); padding: 5px 8px; text-align: center; }
+.hy-sheet thead th { background: #eef0ec; }
+.hy-sheet .hy-rn { background: #eef0ec; color: var(--muted, #6b7480); width: 34px; cursor: default; }
+.hy-cell { cursor: pointer; transition: background .15s; }
+.hy-cell:hover { background: var(--treat-soft); }
+.hy-cell.err { background: rgba(194,65,45,.2); font-weight: 700; }
+.hy-cell.ok { background: rgba(18,135,122,.12); }
+.hy-note { text-align: right !important; font-family: var(--sans); color: var(--muted, #6b7480); }

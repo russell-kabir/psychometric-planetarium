@@ -97,7 +97,12 @@ youden_ui <- function() {
         card(card_header(L("Classification at the current cut-off", "現在のカットオフでの分類")), uiOutput("yj_table"))),
       layout_columns(col_widths = c(6, 6),
         card(card_header(L("How stable is the 'optimal' cut-off?", "「最適」なカットオフはどれくらい安定しているか")), plotlyOutput("yj_boot", height = "250px", fill = FALSE), uiOutput("yj_boot_text")),
-        card(card_header(L("Read this before you report a cut-off", "カットオフを報告する前に")), uiOutput("yj_notes")))))
+        card(card_header(L("Read this before you report a cut-off", "カットオフを報告する前に")), uiOutput("yj_notes"))),
+      layout_columns(col_widths = c(6, 6),
+        card(card_header(L("Base rates: 100 students in the population where the test will be used", "基準率：テストを使う母集団の学生 100 人")),
+             plotlyOutput("yj_icons", height = "330px", fill = FALSE), uiOutput("yj_icon_text")),
+        card(card_header(L("Signal detection: sensitivity d′ and criterion c at the current cut-off", "信号検出：現在のカットオフでの感度 d′ と判断基準 c")),
+             plotlyOutput("yj_sdt", height = "280px", fill = FALSE), uiOutput("yj_sdt_text")))))
 }
 
 youden_server <- function(input, output, session, tt, lg) {
@@ -257,4 +262,51 @@ youden_server <- function(input, output, session, tt, lg) {
              "ci.coords(r, \"best\", best.method = \"youden\")         # bootstrap CI",
              "# cost-sensitive: coords(r, \"best\", best.method = \"youden\", best.weights = c(cost_ratio, prevalence))",
              "# or: cutpointr::cutpointr(d, score, criterion, method = maximize_metric, metric = youden, boot_runs = 1000)")))
+
+  # ---- base rates as an icon array (Spiegelhalter; Pinker, Rationality) ----
+  icon_counts <- reactive({
+    x <- cur(); p <- input$yj_prev %||% .25; pos <- round(100 * p); tp <- round(pos * x$sens); fp <- round((100 - pos) * (1 - x$spec))
+    c(tp = tp, fn = pos - tp, fp = fp, tn = 100 - pos - fp)
+  })
+  output$yj_icons <- renderPlotly({
+    k <- icon_counts(); cls <- rep(c("tp", "fn", "fp", "tn"), k)
+    col <- c(tp = "#c2412d", fn = "#f0b6a6", fp = "#e0a526", tn = "#c9ced4")
+    nm <- c(tp = tt("anxious, flagged", "不安が高い・陽性判定"), fn = tt("anxious, missed", "不安が高い・見逃し"), fp = tt("not anxious, flagged (false alarm)", "不安は高くない・陽性判定（誤警報）"), tn = tt("not anxious, cleared", "不安は高くない・陰性判定"))
+    xs <- (seq_len(100) - 1) %% 10; ys <- (seq_len(100) - 1) %/% 10
+    p <- plot_ly()
+    for (g in c("tp", "fn", "fp", "tn")) { w <- which(cls == g); if (length(w))
+      p <- add_markers(p, x = xs[w], y = ys[w], name = sprintf("%s (%d)", nm[[g]], length(w)), marker = list(size = 20, symbol = "circle", color = col[[g]], line = list(color = "#fff", width = 1)), hoverinfo = "name") }
+    p |> layout(xaxis = list(visible = FALSE, range = c(-.7, 9.7)), yaxis = list(visible = FALSE, autorange = "reversed", scaleanchor = "x"),
+                legend = list(orientation = "h", y = -.05), margin = list(t = 5, b = 5)) |> pl_clean()
+  })
+  output$yj_icon_text <- renderUI({
+    k <- icon_counts(); fl <- k[["tp"]] + k[["fp"]]; ppv <- if (fl > 0) k[["tp"]] / fl else NA
+    tagList(
+      P(sprintf("Of 100 students, %d are truly highly anxious, and the test flags %d of them. Of the %d who are not, it also flags %d. So of the %d students flagged, only %d (%.0f%%) are truly highly anxious.",
+                k[["tp"]] + k[["fn"]], k[["tp"]], k[["fp"]] + k[["tn"]], k[["fp"]], fl, k[["tp"]], 100 * ppv),
+        sprintf("学生 100 人のうち、本当に不安が高いのは %d 人で、テストはそのうち %d 人を陽性と判定する。不安が高くない %d 人のうち、%d 人も陽性と判定される。つまり陽性と判定された %d 人のうち、本当に不安が高いのは %d 人（%.0f%%）だけである。",
+                k[["tp"]] + k[["fn"]], k[["tp"]], k[["fp"]] + k[["tn"]], k[["fp"]], fl, k[["tp"]], 100 * ppv)),
+      P("Move the prevalence slider in the sidebar. Sensitivity and specificity stay the same, but when the condition is rare most positives are false alarms. Spiegelhalter recommends exactly this format, counts of people rather than conditional probabilities, and Pinker's Rationality explains base-rate neglect with the same arithmetic.",
+        "サイドバーの有病率のスライダーを動かそう。感度と特異度は変わらないが、該当者がまれなときは陽性のほとんどが誤警報になる。Spiegelhalter はまさにこの形式、つまり条件つき確率ではなく人数で示すことを勧めており、Pinker の『Rationality』も同じ計算で基準率の無視を説明している。", cls = "small-note"))
+  })
+  sdt <- reactive({ x <- cur(); H <- min(max(x$sens, .005), .995); FA <- min(max(1 - x$spec, .005), .995)
+    list(H = H, FA = FA, d = qnorm(H) - qnorm(FA), c = -(qnorm(H) + qnorm(FA)) / 2, lam = qnorm(1 - FA)) })
+  output$yj_sdt <- renderPlotly({
+    s <- sdt(); z <- seq(-4, 4 + max(0, s$d), by = .02)
+    plot_ly() |>
+      add_lines(x = z, y = dnorm(z), name = tt("noise: not anxious", "ノイズ：不安は高くない"), line = list(color = "#9aa3ad", width = 3), fill = "tozeroy", fillcolor = "rgba(154,163,173,.15)") |>
+      add_lines(x = z, y = dnorm(z, s$d), name = tt("signal: highly anxious", "信号：不安が高い"), line = list(color = "#c2412d", width = 3), fill = "tozeroy", fillcolor = "rgba(194,65,45,.12)") |>
+      layout(shapes = list(list(type = "line", x0 = s$lam, x1 = s$lam, y0 = 0, y1 = .45, line = list(color = "#1d2230", width = 2)),
+                           list(type = "line", x0 = s$d / 2, x1 = s$d / 2, y0 = 0, y1 = .45, line = list(color = "#7b5ea7", dash = "dot"))),
+             annotations = list(list(x = s$lam, y = .46, text = tt("cut", "カット"), showarrow = FALSE), list(x = s$d / 2, y = .43, text = "c = 0", showarrow = FALSE, font = list(color = "#7b5ea7", size = 11))),
+             xaxis = list(title = tt("evidence (z units of the noise distribution)", "証拠（ノイズ分布の z 単位）")), yaxis = list(visible = FALSE),
+             legend = list(orientation = "h", y = -.45), margin = list(t = 10, b = 90)) |> pl_clean()
+  })
+  output$yj_sdt_text <- renderUI({
+    s <- sdt()
+    P(sprintf("Hit rate %.2f and false-alarm rate %.2f give d′ = %.2f (how far apart the two groups are; fixed by the test) and c = %+.2f (where you put the cut; a choice). c > 0 is a cautious criterion, c < 0 a liberal one. Under equal variances, Youden's J is largest at c = 0, the dotted line. Pinker's Rationality devotes a chapter to signal detection: a better test raises d′; a different policy only moves c.",
+              s$H, s$FA, s$d, s$c),
+      sprintf("ヒット率 %.2f と誤警報率 %.2f から、d′ = %.2f（2 群の離れ具合。テストによって決まる）と c = %+.2f（カットの位置。選択である）が得られる。c > 0 は慎重な基準、c < 0 は寛大な基準である。等分散のもとでは、ユーデンの J は点線の c = 0 で最大になる。Pinker の『Rationality』は信号検出に 1 章を割いている：よりよいテストは d′ を上げ、方針の違いは c を動かすだけである。",
+              s$H, s$FA, s$d, s$c), cls = "small-note")
+  })
 }

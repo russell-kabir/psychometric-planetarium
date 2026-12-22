@@ -4,6 +4,8 @@
 
 dz_ui <- function() {
   nav_panel(L("11 Desiderata", "11 査読チェック"), value = "t11",
+    navset_card_tab(
+    nav_panel(L("Reviewer's checklist", "査読チェックリスト"),
     layout_sidebar(
       sidebar = sidebar(width = 330,
         sel("dz_method", L("Method", "分析手法"), desid_choices(), selected = "irt"),
@@ -28,7 +30,9 @@ dz_ui <- function() {
         uiOutput("dz_write_ui"),
         uiOutput("dz_output"),
         downloadButton("dz_dl", L("Download (Markdown)", "ダウンロード（Markdown）")))
-    ))
+    )),
+    fk_ui(),
+    hy_ui()))
 }
 
 dz_server <- function(input, output, session, tt, lg) {

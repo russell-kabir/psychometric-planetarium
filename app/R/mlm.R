@@ -277,6 +277,7 @@ mlm_ui <- function() {
             card(card_header(L("Within, between and contextual effects", "集団内・集団間・文脈効果")), tableOutput("mlm_center_tab"), uiOutput("mlm_center_text"))),
           PB("Set the between/within slider to −1. A learner who is more anxious than their classmates speaks worse, yet more anxious classes score higher on average. Which effect answers your research question, and which one does an uncentered model report?",
              "集団間／集団内のスライダーを −1 にしよう。クラスメートより不安の高い学習者は話す力が低いが、不安の平均が高いクラスほど平均点は高い。あなたの研究課題に答えるのはどちらの効果か。中心化しないモデルが報告するのはどちらか。")),
+        sp_ui(),
         nav_panel(L("3D cross-level view", "3D クロスレベル図"), value = "3d",
           layout_columns(col_widths = c(9, 3), fill = FALSE,
             card(plotlyOutput("mlm_3d", height = "640px", fill = FALSE)),
