@@ -413,6 +413,7 @@ ui <- page_navbar(
       nav_panel(L("Which validity is it?", "どの妥当性？"),
         card(uiOutput("quiz_ui"), actionButton("quiz_check", L("Check answers", "答え合わせ"), class = "btn-primary"), uiOutput("quiz_fb"))),
       youden_ui(),
+      mi_ui(),
       nz_ui(),
       gh_ui()
     )
@@ -457,6 +458,10 @@ ui <- page_navbar(
              "もみじのシラバスには短い引用だけの文献があります（例：Davies 2013、Norris 2019、Cranney ら 2022、寺沢 2021、Catalano ら 2012）。完全な書誌情報を追加すれば、ここにもリンクできます。", cls = "small-note")),
       card(card_header(L("Advanced Study (WNB24054), 2026 syllabus / AACD reading list", "学力・コンピテンシーデザイン発展研究（WNB24054）2026 年度シラバス・文献リスト")),
            render_readings(subset(readings, section == "Advanced (WNB24054)")))),
+    card(card_header(L("Theory construction and cross-cultural measurement", "理論構築と文化間の測定")),
+      P("Suggested order: Yarkoni → Fried → Borsboom et al. and Robinaugh et al. → Wang et al. and Eldar et al. → the invariance debate (Leitgöb; Kusano et al. vs Fischer et al.).",
+        "推奨する順序：Yarkoni → Fried → Borsboom ら・Robinaugh ら → Wang ら・Eldar ら → 不変性の論争（Leitgöb；Kusano ら対 Fischer ら）。", cls = "small-note"),
+      render_readings(subset(readings, section == "Theory & cross-cultural measurement"))),
     layout_columns(col_widths = c(7, 5),
       card(card_header(L("Measurement core for this app", "このアプリの測定論の中核文献")), render_readings(subset(readings, section == "Measurement core"))),
       card(card_header(L("Videos, tools, data sources", "動画・ツール・データ源")),
@@ -1030,6 +1035,8 @@ server <- function(input, output, session) {
   hy_server(input, output, session, tt, lg)
   sp_server(input, output, session, tt, lg)
   gh_server(input, output, session, tt, lg)
+  mi_server(input, output, session, tt, lg)
+  tc_server(input, output, session, tt, lg)
   concepts_server(input, output, session, tt, lg)
   dialect_server(input, output, session, tt, lg)
   dz_server(input, output, session, tt, lg)

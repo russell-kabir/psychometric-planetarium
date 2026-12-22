@@ -160,6 +160,7 @@ causal_ui <- function() {
              "Hill はこれらを基準ではなく「観点」と呼び、どれも必要不可欠ではないと書いた。日本の大学生を対象にした横断調査で、9つのうちどれを提供できるだろうか。"))),
       dm_ui(),
       rm_ui(),
+      tc_ui(),
       nav_panel(L("CLPM vs within-person", "CLPM と個人内"), value = "clpm",
         layout_sidebar(sidebar = sidebar(width = 320,
             sliderInput("cl_n", L("Students", "学生数"), 100, 1500, 400, step = 50),

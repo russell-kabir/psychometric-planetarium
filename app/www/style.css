@@ -312,3 +312,10 @@ ul.yj-notes li { font-size: .84rem; margin-bottom: .4rem; }
 .hy-cell.err { background: rgba(194,65,45,.2); font-weight: 700; }
 .hy-cell.ok { background: rgba(18,135,122,.12); }
 .hy-note { text-align: right !important; font-family: var(--sans); color: var(--muted, #6b7480); }
+
+/* ---------- Invariance tables ---------- */
+.mi-table td, .mi-table th { text-align: center; font-size: .86rem; }
+.mi-table td:first-child { text-align: left; }
+.mi-table tr.bad td { background: rgba(194,65,45,.12); }
+.mi-table tr.skip td { color: #9aa3ad; }
+.mi-formal { font-size: .95rem !important; line-height: 1.45; }
