@@ -1,7 +1,6 @@
 # =============================================================================
 #  Psychometric Planetarium  心理測定プラネタリウム
-#  Companion app for "Basic / Advanced Study in Academic Ability and
-#  Competency Design" (WNB23504 / WNB24054), Hiroshima University
+#  Interactive models of measurement, psychometrics and validity
 #  Russell S. Kabir — Kabir Lab
 #
 #  Packages: shiny, bslib, plotly, MASS (all available for shinylive/webR).
@@ -34,37 +33,40 @@ ui <- page_navbar(
   # ---- 0 Start -----------------------------------------------------------
   nav_panel(L("Start", "はじめに"), value = "t0",
     div(class = "home",
-      div(class = "kicker", L("Academic Ability & Competency Design · Hiroshima University", "学力・コンピテンシーデザイン · 広島大学")),
+      div(class = "kicker", L("Measurement · Psychometrics · Validity", "測定 · 心理測定 · 妥当性")),
       h1(span(class = "en", "Measurement, in ", tags$em("three"), " dimensions"), span(class = "ja", lang = "ja", "測定を、", tags$em("三次元"), "で")),
       P("Turn a correlation matrix, a national index or a test score around in your hands. Each tab is a model you can rotate, break and rebuild, from Cattell's data box to a validity-threat checklist.",
         "相関行列、全国的な指標、テストの得点を手に取って回してみよう。各タブは回転させ、壊し、組み立て直せるモデルです。キャッテルのデータボックスから妥当性脅威のチェックリストまで。", cls = "lede"),
       div(class = "cards", home_cards()),
     layout_columns(col_widths = c(7, 5),
-      card(card_header(L("How this app fits the two courses", "授業との対応")),
+      card(card_header(L("Where to start", "どこから始めるか")),
         P("This app links three things: the indices that describe Japanese education (access, equality, progress), the difference between educational (edumetric) and psychometric measurement, and the 3D models psychometricians use to think about constructs, items, persons and occasions.",
           "このアプリは三つのことをつなぎます。日本の教育を表す指標（アクセス、平等、進歩）、教育測定（エデュメトリック）と心理測定（サイコメトリック）の違い、そして心理測定の研究者が構成概念・項目・人・機会について考えるために使う 3D モデルです。"),
         tags$table(class = "table table-sm",
-          tags$thead(tags$tr(tags$th(L("Tab", "タブ")), tags$th("Basic (WNB23504)"), tags$th("Advanced (WNB24054)"))),
+          tags$thead(tags$tr(tags$th(L("Tab", "タブ")), tags$th(L("Use it to", "できること")))),
           tags$tbody(
-            tags$tr(tags$td(L("1 Japan indicators", "1 日本の指標")), tags$td(L("L3–6 history & current issues; shadow education", "第3〜6回 歴史と現在の課題、シャドーエデュケーション")), tags$td(L("L3–6 Yamanaka & Suzuki; Ryff et al.; open data", "第3〜6回 山中・鈴木、Ryff ら、オープンデータ"))),
-            tags$tr(tags$td(L("2 Educational vs psychometric", "2 教育測定と心理測定")), tags$td(L("L7–10 can-do lists, self-efficacy", "第7〜10回 Can-Do リスト、自己効力感")), tags$td(L("L1–2 competency-based education (Gervais)", "第1〜2回 コンピテンシー基盤型教育（Gervais）"))),
-            tags$tr(tags$td(L("3 Cattell Data Box", "3 キャッテルのデータボックス")), tags$td(L("L14 social ecologies of motivation", "第14回 動機づけの社会的生態")), tags$td(L("L5–6 big data challenge", "第5〜6回 ビッグデータ・チャレンジ"))),
-            tags$tr(tags$td(L("4 Factor space · 5 IRT", "4 因子空間・5 IRT")), tags$td(L("L13 psychological literacy", "第13回 心理学リテラシー")), tags$td(L("L11–12 design your own items", "第11〜12回 項目を作る"))),
-            tags$tr(tags$td(L("6 Construct span", "6 構成概念の幅")), tags$td(L("L11–12 intercultural competence, SEL", "第11〜12回 異文化間能力、SEL")), tags$td(L("L7–10 self-views; Bloom", "第7〜10回 自己観、ブルーム"))),
-            tags$tr(tags$td(L("7 Nomological net · MTMM · MDS", "7 法則定立ネットワーク・MTMM・MDS")), tags$td(L("L11–12 Guo et al. multi-informant", "第11〜12回 Guo らの多評定者")), tags$td(L("L7–8 creativity; L13–14 innovation", "第7〜8回 創造性、第13〜14回 イノベーション"))),
-            tags$tr(tags$td(L("8 Seaworthy? · 9 Validation", "8 耐航性チェック・9 妥当化")), tags$td(L("L15 presentations", "第15回 発表")), tags$td(L("L15 presentations; makeup questions", "第15回 発表、補講課題"))),
-            tags$tr(tags$td(L("10 Psycholinguistics lab", "10 心理言語学ラボ")), tags$td(L("L3–4 reading wars", "第3〜4回 リーディング論争")), tags$td(L("L5–6 Hartshorne et al. (2018) GJT data", "第5〜6回 Hartshorne ら（2018）の文法性判断データ"))),
-            tags$tr(tags$td(L("11 Reviewer's desiderata", "11 査読チェック")), tags$td(L("L15 presentations: write-up", "第15回 発表：執筆")), tags$td(L("Final report (40%): methods & results write-up", "最終レポート（40%）：方法と結果の執筆")))
+            tags$tr(tags$td(L("1 Japan indicators", "1 日本の指標")), tags$td(L("Ask what a national statistic really measures", "国の統計が本当は何を測っているのかを考える"))),
+            tags$tr(tags$td(L("2 Educational vs psychometric", "2 教育測定と心理測定")), tags$td(L("Compare tests that rank people with tests that detect learning", "人を順位づけるテストと、学習を捉えるテストを比べる"))),
+            tags$tr(tags$td(L("3 Cattell Data Box", "3 キャッテルのデータボックス")), tags$td(L("See data as persons × variables × occasions", "データを「人 × 変数 × 機会」として見る"))),
+            tags$tr(tags$td(L("4 Factor space · 5 IRT", "4 因子空間・5 IRT")), tags$td(L("Design items and see how they behave", "項目を設計し、そのふるまいを見る"))),
+            tags$tr(tags$td(L("6 Construct span", "6 構成概念の幅")), tags$td(L("Decide how broad or narrow a construct should be", "構成概念をどのくらい広く、または狭くするかを決める"))),
+            tags$tr(tags$td(L("7 Nomological net · MTMM · MDS", "7 法則定立ネットワーク・MTMM・MDS")), tags$td(L("Check whether measures relate as theory predicts", "測度どうしが理論の予測どおりに関係しているかを確かめる"))),
+            tags$tr(tags$td(L("8 Seaworthy? · 9 Validation", "8 耐航性チェック・9 妥当化")), tags$td(L("Find threats to validity and gather evidence", "妥当性への脅威を見つけ、証拠を集める"))),
+            tags$tr(tags$td(L("10 Psycholinguistics lab", "10 心理言語学ラボ")), tags$td(L("Link language research to measurement questions", "言語研究を測定の問いと結びつける"))),
+            tags$tr(tags$td(L("11 Reviewer's desiderata", "11 査読チェック")), tags$td(L("Write and check methods and results sections", "方法と結果のセクションを書き、点検する"))),
+            tags$tr(tags$td(L("12 Multilevel", "12 多層モデル")), tags$td(L("Analyze students nested in classes and schools", "クラスや学校に属する学生のデータを分析する"))),
+            tags$tr(tags$td(L("13 Causal reasoning · 14 Concepts", "13 因果推論・14 概念")), tags$td(L("Reason about causes and look up key terms", "因果について考え、用語を調べる")))
           ))),
       card(card_header(L("Three driving questions", "三つの問い")),
-        PB("1. How are 'academic ability' and 'assessment' defined in your context? (Week 2 slides)", "1. あなたの文脈では「学力」と「評価」はどのように定義されていますか？（第2週スライド）"),
+        PB("1. How are 'academic ability' and 'assessment' defined in your context?", "1. あなたの文脈では「学力」と「評価」はどのように定義されていますか？"),
         PB("2. Is a national index (bullying counts, advancement rates, hensachi) measuring the construct people use it for, and how would you know?", "2. 全国的な指標（いじめ件数、進学率、偏差値）は、人々がそれを使って示そうとしている構成概念を測っているでしょうか。どうすればそれがわかりますか？"),
         PB("3. For your own study: which validity evidence matters most, and what is the span of your construct?", "3. 自分の研究について：どの妥当性の証拠が最も重要ですか？ また、あなたの構成概念の幅はどのくらいですか？"),
         hr(),
         P("Use the EN / EN+日 / 日本語 switch at the top right. Every 3D plot can be rotated (drag), zoomed (scroll) and reset (double-click). Models simulate data in your browser; nothing leaves the page.",
           "右上の EN / EN+日 / 日本語 で表示言語を切り替えられます。3D の図はドラッグで回転、スクロールで拡大縮小、ダブルクリックで元に戻ります。データはブラウザ内でシミュレーションされ、外部には送信されません。", cls = "small-note"),
         P("Transferred ideas: Revelle's Personality Project (data box, factor space, psych workflows) and Seaboat's validity-threat checklist, anchored in Boateng et al. (2018) and Isaacs (2025).",
-          "取り入れたアイデア：Revelle の Personality Project（データボックス、因子空間、psych パッケージ）と Seaboat の妥当性脅威チェックリスト。Boateng ら（2018）と Isaacs（2025）を土台にしています。", cls = "small-note")))
+          "取り入れたアイデア：Revelle の Personality Project（データボックス、因子空間、psych パッケージ）と Seaboat の妥当性脅威チェックリスト。Boateng ら（2018）と Isaacs（2025）を土台にしています。", cls = "small-note"),
+        P("Developed by Russell S. Kabir · Kabir Lab", "開発：Russell S. Kabir · Kabir Lab", cls = "small-note")))
     )
   ),
 
@@ -452,12 +454,10 @@ ui <- page_navbar(
   # ---- Readings ------------------------------------------------------------
   nav_panel(L("Readings", "文献"), value = "read",
     layout_columns(col_widths = c(6, 6),
-      card(card_header(L("Basic Study (WNB23504), 2026 syllabus", "学力・コンピテンシーデザイン基礎研究（WNB23504）2026 年度シラバス")),
-           render_readings(subset(readings, section == "Basic (WNB23504)")),
-           P("Some items on the Momiji syllabus have short citations only (e.g., Davies 2013; Norris 2019; Cranney et al. 2022; Terasawa 2021; Catalano et al. 2012). Add their full references there and they can be linked here too.",
-             "もみじのシラバスには短い引用だけの文献があります（例：Davies 2013、Norris 2019、Cranney ら 2022、寺沢 2021、Catalano ら 2012）。完全な書誌情報を追加すれば、ここにもリンクできます。", cls = "small-note")),
-      card(card_header(L("Advanced Study (WNB24054), 2026 syllabus / AACD reading list", "学力・コンピテンシーデザイン発展研究（WNB24054）2026 年度シラバス・文献リスト")),
-           render_readings(subset(readings, section == "Advanced (WNB24054)")))),
+      card(card_header(L("Education, language and society", "教育・言語・社会")),
+           render_readings(subset(readings, section == "Education, language & society"))),
+      card(card_header(L("Competency, learning and design", "コンピテンシー・学習・デザイン")),
+           render_readings(subset(readings, section == "Competency, learning & design")))),
     card(card_header(L("Theory construction and cross-cultural measurement", "理論構築と文化間の測定")),
       P("Suggested order: Yarkoni → Fried → Borsboom et al. and Robinaugh et al. → Wang et al. and Eldar et al. → the invariance debate (Leitgöb; Kusano et al. vs Fischer et al.).",
         "推奨する順序：Yarkoni → Fried → Borsboom ら・Robinaugh ら → Wang ら・Eldar ら → 不変性の論争（Leitgöb；Kusano ら対 Fischer ら）。", cls = "small-note"),
@@ -465,12 +465,7 @@ ui <- page_navbar(
     layout_columns(col_widths = c(7, 5),
       card(card_header(L("Measurement core for this app", "このアプリの測定論の中核文献")), render_readings(subset(readings, section == "Measurement core"))),
       card(card_header(L("Videos, tools, data sources", "動画・ツール・データ源")),
-        tags$ul(lapply(seq_len(nrow(media)), function(i) tags$li(tags$a(href = media$url[i], target = "_blank", media$label[i])))),
-        p(class = "small-note", L("Syllabi: ", "シラバス："),
-          tags$a(href = "https://momiji.hiroshima-u.ac.jp/syllabusHtml_en/2026_E50201_WNB23504_en.html", target = "_blank", "WNB23504 (EN)"), " · ",
-          tags$a(href = "https://momiji.hiroshima-u.ac.jp/syllabusHtml/2026_E50201_WNB23504.html", target = "_blank", "WNB23504 (日本語)"), " · ",
-          tags$a(href = "https://momiji.hiroshima-u.ac.jp/syllabusHtml_en/2026_E50201_WNB24054_en.html", target = "_blank", "WNB24054 (EN)"), " · ",
-          tags$a(href = "https://momiji.hiroshima-u.ac.jp/syllabusHtml/2026_E50201_WNB24054.html", target = "_blank", "WNB24054 (日本語)"))))
+        tags$ul(lapply(seq_len(nrow(media)), function(i) tags$li(tags$a(href = media$url[i], target = "_blank", media$label[i]))))))
   ),
   nav_spacer(),
   lang_switch

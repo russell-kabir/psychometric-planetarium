@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------------
-# Japan education indicators consolidated from RSK Week 2 (BAACD, June 2025)
-# Values were read from the charts on the slides (OWID, MEXT via nippon.com,
+# Japan education indicators, consolidated June 2025
+# Values were read from published charts, as shown on the author's slides (OWID, MEXT via nippon.com,
 # NWEC "Gender Statistics of Japan at a Glance 2024", Edogawa City survey).
 # Where a value was read off a line chart (not printed on it) it is approximate.
 # ---------------------------------------------------------------------------
