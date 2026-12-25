@@ -285,8 +285,8 @@ sw_server <- function(input, output, session) {
     oth <- trimws(input$sw_other %||% ""); comm <- trimws(input$sw_comments %||% "")
     md <- c(md, paste0("## ", pick("Other threats", "その他の脅威")), if (nzchar(oth)) oth else pick("None", "なし"), "",
             paste0("## ", pick("Additional comments", "追加のコメント")), if (nzchar(comm)) comm else pick("None", "なし"), "",
-            "---", pick("Made with Seaworthy? in Psychometric Planetarium (Kabir Lab, Hiroshima University). Threat items C1–E6: Seaboat (Schiavone, Vazire & Quinn; seaboat.io, MIT License).",
-                        "心理測定プラネタリウム「耐航性チェック」（広島大学 Kabir Lab）で作成。脅威項目 C1〜E6：Seaboat（Schiavone, Vazire & Quinn; seaboat.io, MIT ライセンス）。"))
+            "---", pick("Made with Seaworthy? in Psychometric Planetarium (Kabir Lab). Threat items C1–E6: Seaboat (Schiavone, Vazire & Quinn; seaboat.io, MIT License).",
+                        "心理測定プラネタリウム「耐航性チェック」（Kabir Lab）で作成。脅威項目 C1〜E6：Seaboat（Schiavone, Vazire & Quinn; seaboat.io, MIT ライセンス）。"))
     if (fmt == "md") return(md)
     esc <- htmltools::htmlEscape
     body <- vapply(md, function(l) {
